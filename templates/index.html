@@ -690,8 +690,7 @@
 </div>                         </div>
                             </div>
                         </div>
-                        <a href="{{ url_for('certifications') }}" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200">STO/TA WORKPACKS</a>
-                        <a href="{{ url_for('certifications') }}" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">CREDENTIALS</a>
+                        <a href="javascript:void(0)" onclick="openWorkpacks()" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200">STO/TA WORKPACKS</a>                        <a href="{{ url_for('certifications') }}" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">CREDENTIALS</a>
                         <a href="{{ url_for('client') }}" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">CLIENTS</a>
 
                     </div>
@@ -1165,6 +1164,42 @@ document.addEventListener("keydown", function (e) {
         closePDF();
     }
 });
+        // --- STO/TA Workpacks Modal Logic ---
+window.openWorkpacks = function() {
+    document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.add('hidden'));
+    const modal = document.getElementById('workpacksModal');
+    if (modal) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+};
+
+window.closeWorkpacks = function() {
+    const modal = document.getElementById('workpacksModal');
+    if (modal) {
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    }
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+    const workpacksModal = document.getElementById('workpacksModal');
+    if (workpacksModal) {
+        workpacksModal.addEventListener('click', function(e) {
+            if (e.target === workpacksModal) closeWorkpacks();
+        });
+    }
+});
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        const pdfModal = document.getElementById('pdfModal');
+        if (!pdfModal || pdfModal.classList.contains('hidden')) {
+            closeWorkpacks();
+        }
+    }
+});
+
     </script>
 <!-- Secure PDF Viewer Modal -->
 <div id="pdfModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden z-[9999] flex items-center justify-center">
@@ -1194,6 +1229,108 @@ document.addEventListener("keydown", function (e) {
         <h2 class="text-teal-400 text-2xl font-bold mb-4">Glossary</h2>
         <div class="text-gray-300 max-h-[60vh] overflow-y-auto">
             <p>A paragraph is  block of text focused on a single main idea. It typically consists of 3 to 5 sentences: a topic sentence to introduce the subject, supporting sentences with details or examples, and a concluding sentence to wrap up your thoughts</p>
+        </div>
+    </div>
+</div>
+<!-- STO/TA Workpacks Modal -->
+<div id="workpacksModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden z-[9998] flex items-center justify-center p-4">
+    <div class="relative w-full max-w-5xl max-h-[90vh] bg-[#0d1117] border border-gray-700 rounded-xl overflow-hidden shadow-2xl flex flex-col">
+        
+        <!-- Header Bar -->
+        <div class="flex justify-between items-center px-6 py-4 bg-gray-800 border-b border-gray-700">
+            <h3 class="text-teal-400 font-bold text-lg tracking-wider uppercase">STO / TA Workpacks</h3>
+            <button onclick="closeWorkpacks()" class="w-8 h-8 rounded-full bg-red-600 hover:bg-red-700 text-white flex justify-center items-center text-xl transition-colors">
+                &times;
+            </button>
+        </div>
+
+        <!-- Scrollable Grid Content -->
+        <div class="p-6 overflow-y-auto">
+            <!-- Top 5 Rows (4 Columns) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Row 1 -->
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">FLOWCHART</span>
+                </a>
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">INDEX</span>
+                </a>
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">EIS</span>
+                </a>
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">GA</span>
+                </a>
+
+                <!-- Row 2 -->
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">PLOT PLAN</span>
+                </a>
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">P&amp;ID</span>
+                </a>
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">FLOWCHART</span>
+                </a>
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">SOW</span>
+                </a>
+
+                <!-- Row 3 -->
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">METHOD STATEMENT</span>
+                </a>
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">SCAFFOLDING</span>
+                </a>
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">INSULATION</span>
+                </a>
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">MATERIALS</span>
+                </a>
+
+                <!-- Row 4 -->
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">SCHEDULE</span>
+                </a>
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">ITP</span>
+                </a>
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">FLANGE MANAGEMENT</span>
+                </a>
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">MANPOWER</span>
+                </a>
+
+                <!-- Row 5 -->
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">EQUIPMENT</span>
+                </a>
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">RIGGING PLAN</span>
+                </a>
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">TRA/TSA</span>
+                </a>
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">BLIND LIST</span>
+                </a>
+            </div>
+
+            <!-- Bottom Row (3 Columns) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">RISK MANAGEMENT</span>
+                </a>
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">CRITICAL PATH</span>
+                </a>
+                <a href="javascript:void(0)" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                    <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">BOXUP</span>
+                </a>
+            </div>
         </div>
     </div>
 </div>
