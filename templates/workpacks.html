@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STO/TA Workpacks | rPLAN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117;
+            color: #c9d1d9;
+        }
+
+        .workpack-card {
+            transition: all 0.25s ease;
+        }
+
+        .workpack-card:hover {
+            border-color: rgba(20, 184, 166, 0.7);
+            box-shadow: 0 0 22px rgba(20, 184, 166, 0.22);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body class="bg-[#0d1117] text-gray-300 min-h-screen flex flex-col relative overflow-x-hidden">
+
+    <!-- Subtle Top Glow -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-teal-900/20 blur-[120px] rounded-full pointer-events-none -z-10"></div>
+
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        
+        <!-- Back Button -->
+        <div class="mb-10">
+            <a href="{{ url_for('home') }}" class="inline-flex items-center text-teal-400 hover:text-teal-300 transition-colors group text-sm font-semibold uppercase tracking-wider">
+                <i class="fas fa-arrow-left mr-2 transform group-hover:-translate-x-1 transition-transform"></i>
+                Back to Home
+            </a>
+        </div>
+
+        <!-- Page Heading -->
+        <div class="text-center mb-14">
+            <h2 class="text-sm font-bold text-teal-400 tracking-[0.2em] uppercase mb-2">rPLAN</h2>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">STO / TA Workpacks</h1>
+            <div class="w-20 h-1 bg-teal-500 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <!-- Top 5 Rows (4 Columns) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            
+            <!-- Row 1 -->
+            <a href="#" class="workpack-card bg-gray-800/50 border border-gray-700 rounded-lg p-6 min-h-[96px] flex items-center justify-center text-center group">
+                <span class="text-sm sm:text-base font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400 transition-colors">FLOWCHART</span>
+            </a>
+            <a href="#" class="workpack-card bg-gray-800/50 border border-gray-700 rounded-lg p-6 min-h-[96px] flex items-center justify-center text-center group">
+                <span class="text-sm sm:text-base font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400 transition-colors">INDEX</span>
+            </a>
+            <a href="#" class="workpack-card bg-gray-800/50 border border-gray-700 rounded-lg p-6 min-h-[96px] flex items-center justify-center text-center group">
+                <span class="text-sm sm:text-base font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400 transition-colors">EIS</span>
+            </a>
+            <a href="#" class="workpack-card bg-gray-800/50 border border-gray-700 rounded-lg p-6 min-h-[96px] flex items-center justify-center text-center group">
+                <span class="text-sm sm:text-base font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400 transition-colors">GA</span>
+            </a>
+
+            <!-- Row 2 -->
+            <a href="#" class="workpack-card bg-gray-800/50 border border-gray-700 rounded-lg p-6 min-h-[96px] flex items-center justify-center text-center group">
+                <span class="text-sm sm:text-base font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400 transition-colors">PLOT PLAN</span>
+            </a>
+            <a href="#" class="workpack-card bg-gray-800/50 border border-gray-700 rounded-lg p-6 min-h-[96px] flex items-center justify-center text-center group">
+                <span class="text-sm sm:text-base font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400 transition-colors">P&amp;ID</span>
+            </a>
+            <a href="#" class="workpack-card bg-gray-800/50 border border-gray-700 rounded-lg p-6 min-h-[96px] flex items-center justify-center text-center group">
+                <span class="text-sm sm:text-base font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400 transition-colors">FLOWCHART</span>
+            </a>
+            <a href="#" class="workpack-card bg-gray-800/50 border border-gray-700 rounded-lg p-6 min-h-[96px] flex items-center justify-center text-center group">
+                <span class="text-sm sm:text-base font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400 transition-colors">SOW</span>
+            </a>
+
+            <!-- Row 3 -->
+            <a href="#" class="workpack-card bg-gray-800/50 border border-gray-700 rounded-lg p-6 min-h-[96px] flex items-center justify-center text-center group">
+                <span class="text-sm sm:text-base font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400 transition-colors">METHOD STATEMENT</span>
+            </a>
+            <a href="#" class="workpack-card bg-gray-800/50 border border-gray-700 rounded-lg p-6 min-h-[96px] flex items-center justify-center text-center group">
+                <span class="text-sm sm:text-base font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400 transition-colors">SCAFFOLDING</span>
+            </a>
+            <a href="#" class="workpack-card bg-gray-800/50 border border-gray-700 rounded-lg p-6 min-h-[96px] flex items-center justify-center text-center group">
+                <span class="text-sm sm:text-base font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400 transition-colors">INSULATION</span>
+            </a>
+            <a href="#" class="workpack-card bg-gray-800/50 border border-gray-700 rounded-lg p-6 min-h-[96px] flex items-center justify-center text-center group">
+                <span class="text-sm sm:text-base font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400 transition-colors">MATERIALS</span>
+            </a>
+
+            <!-- Row 4 -->
+            <a href="#" class="workpack-card bg-gray-800/50 border border-gray-700 rounded-lg p-6 min-h-[96px] flex items-center justify-center text-center group">
+                <span class="text-sm sm:text-base font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400 transition-colors">SCHEDULE</span>
+            </a>
+            <a href="#" class="workpack-card bg-gray-800/50 border border-gray-700 rounded-lg p-6 min-h-[96px] flex items-center justify-center text-center group">
+                <span class="text-sm sm:text-base font-bold tracking-wider uppercase text-gray-200 group-hover
