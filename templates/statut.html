@@ -86,13 +86,12 @@
     }
 
     h1 {
-        font-size: clamp(3.5rem, 7vw, 6rem);
-        line-height: 0.95;
-        font-weight: 600;
-        letter-spacing: -3px;
-        color: #f2f8f6;
-    }
-
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: 0.95;
+    font-weight: 600;
+    letter-spacing: -0.02em; 
+    color: #f2f8f6;
+}
     h1 span {
         color: #35cdb5;
     }
@@ -201,9 +200,9 @@
     }
 
     @media (max-width: 450px) {
-        h1 { letter-spacing: -2px; }
-        .row { padding: 25px 0; }
-    }
+    h1 { letter-spacing: 0; }
+    .row { padding: 25px 0; }
+}
 </style>
 {% endblock %}
 
