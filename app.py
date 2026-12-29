@@ -150,5 +150,8 @@ def media():  # <--- url_for('check_prof') looks for THIS name
 @app.route('/manu_01')
 def manu_01():  # <--- url_for('check_prof') looks for THIS name
     return render_template('manu_01.html')
+@app.route('/manu_02')
+def manu_02():  # <--- url_for('check_prof') looks for THIS name
+    return render_template('manu_02.html')
 if __name__ == '__main__':
     app.run(debug=True)
