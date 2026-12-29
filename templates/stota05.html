@@ -3,13 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resume Extract</title>
+    <title>STO/TA 05 | ADNOC Refining RRW</title>
     <style>
         /* Modern, elegant geometric font */
         @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&display=swap');
 
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            /* Twilight purple to blue gradient background */
+            /* Teal gradient background */
             background: linear-gradient(135deg, #00605c 0%, #126e6c 100%);
             font-family: 'Poppins', sans-serif;
             font-size: 13px;
@@ -26,7 +30,7 @@
             width: 100%;
             max-width: 850px;
             margin: 0 auto;
-            
+
             /* Glassmorphism Effect */
             background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(12px);
@@ -46,7 +50,7 @@
         }
 
         .header-title {
-            color: #4a5568; 
+            color: #4a5568;
             font-size: 16px;
             font-weight: 700;
             margin-bottom: 8px;
@@ -86,7 +90,7 @@
             margin-bottom: 20px;
             font-weight: 300;
         }
-        
+
         b {
             font-weight: 600;
             color: #1a202c;
@@ -95,7 +99,7 @@
         .mb-5 { margin-bottom: 8px; }
         .mb-2 { margin-bottom: 4px; }
         .mb-20 { margin-bottom: 30px; }
-        
+
         .list-container {
             margin-top: 15px;
             margin-bottom: 25px;
@@ -103,12 +107,12 @@
             padding: 20px;
             border-radius: 12px;
             border-left: 4px solid #007157;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
         }
 
         .list-item {
             display: flex;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
             font-weight: 300;
         }
 
@@ -118,81 +122,110 @@
 
         .bullet {
             color: #007157;
-            width: 25px;
+            width: 30px;
             flex-shrink: 0;
             font-weight: 600;
+        }
+
+        .image-row {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .image-row .img-1 {
+            flex: 1.3338 1 0%;
+            min-width: 0;
+        }
+
+        .image-row .img-2 {
+            flex: 1.3324 1 0%;
+            min-width: 0;
+        }
+
+        .doc-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
         }
 
         /* Spellcheck lines removed by forcing text-decoration to none */
         .spellcheck-red, .spellcheck-blue {
             text-decoration: none !important;
         }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 24px 12px;
+            }
+            .container {
+                padding: 30px 22px;
+                border-radius: 16px;
+            }
+            .image-row {
+                flex-direction: column;
+            }
+            .image-row .img-1,
+            .image-row .img-2 {
+                flex: none;
+                width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <!-- First Section -->
     <div class="section">
-        <div class="header-title">@ Arabian International Special Technical Services – Abu Dhabi</div>
+        <div class="header-title">@ Arabian International Special Technical Services &ndash; Abu Dhabi</div>
         <div class="header-line"></div>
         <div class="exec-summary">EXECUTIVE SUMMARY</div>
 
-        <p class="dark-blue bold-italic-underline mb-20">PERIOD - Aug 2019 – Apr 2020 (9 Months)</p>
-        
-        <p class="dark-blue mb-20"><b>Testimonials:</b> Mr Ali Husseini- Maintenance Manager (ADNOC-RRW), Mr Babar Manzoor - Dy Maintenance Manager (ADNOC-RRW)</p>
+        <p class="dark-blue bold-italic-underline mb-20">PERIOD - Aug 2019 &ndash; Apr 2020 (9 Months)</p>
 
-        <p>Project Site- <b>ADNOC Refining RRW (Ruwais Refinery West)</b></p>
+        <p class="dark-blue mb-20"><b style="color: #005e4d; font-weight: 700;">Testimonials:</b> Mr Ali Husseini&ndash; Maintenance Manager (ADNOC-RRW), Mr Babar Manzoor &ndash; Dy Maintenance Manager (ADNOC-RRW)</p>
 
-        <p class="mb-5"><b>Planning Manager for Shutdown Planning of</b> two Major Shutdowns Back to Back:</p>
+        <p style="text-align: justify;">Project Site- <b>ADNOC Refining RRW (Ruwais Refinery West)</b></p>
 
-        <div class="list-container" style="margin-bottom: 15px;">
-            <div class="list-item"><div class="bullet">A)</div><div><b>Carbon Black Delayed Coker (CBDC)-</b> Warrantee Shutdown (Jan 15 to Feb 19)</div></div>
-            <div class="list-item" style="margin-bottom: 0;"><div class="bullet">B)</div><div><b>Crude Distillation Unit (CDU)</b> - First Major Turnaround (5th Feb to 17<sup>th</sup> Mar)</div></div>
-        </div>
+        <p class="mb-2" style="text-align: justify;"><b>Planning Manager for Shutdown Planning of</b> two Major Shutdowns Back-to-Back:</p>
+        <p class="mb-2" style="text-align: justify;">A) <b>Carbon Black Delayed Coker (CBDC)</b>&ndash; Warrantee Shutdown (Jan 15 to Feb 19)</p>
+        <p class="mb-20" style="text-align: justify;">B) <b>Crude Distillation Unit (CDU)</b> &ndash; First Major Turnaround (5th Feb to 17<sup>th</sup> Mar)</p>
 
-        <p class="mb-5" style="text-align: justify;"><b>Both Shutdowns completed safely within schedule!</b><br>
-        Major contributions include but not limited to leading the core team of 16 Planning Engineers and Planners for the pre-shutdown phase followed by 36 Planners and Trackers for the shutdown period successfully on a complex planning exercise which involved more than 3 Million Spent Shutdown Manhours:</p>
+        <p style="text-align: justify;"><b>Both Shutdowns completed safely within schedule!</b></p>
+
+        <p class="mb-5" style="text-align: justify;">Major contributions include but not limited to leading the core team of 16 Planning Engineers and Planners for the pre-shutdown phase followed by 36 Planners and Trackers for the shutdown period successfully on a complex planning exercise which involved more than 3 million Spent Shutdown Manhours:</p>
 
         <div class="list-container">
-            <div class="list-item">
-                <div class="bullet">1)</div>
-                <div style="text-align: justify;">1200 Work Packs developed & implemented from the scratch during a 5 month long planning period consisting of but not limited to method statements, blind lists, rigging plans, schedules, resource plans, rescue plans, Task Risk Assessments, permit backups, Flange Tightening Records, drawings, material lists, data sheets, etc.</div>
-            </div>
-            <div class="list-item">
-                <div class="bullet">2)</div>
-                <div style="text-align: justify;">30000 activity integrated planning schedule developed and successfully implemented, updated using Primavera (18.2) on a daily basis</div>
-            </div>
-            <div class="list-item">
-                <div class="bullet">3)</div>
-                <div style="text-align: justify;">Interface planning with parallel upgradation being done by EPC contractor (SAMSUNG) for all the effected pieces of main equipment on the site. The most intricate being one of the largest crude columns of the world (dia 10m x height 93m) with trays replacement and ASME-R stamp</div>
-            </div>
-            <div class="list-item">
-                <div class="bullet">4)</div>
-                <div style="text-align: justify;">Reporting and controlling the shutdowns on day to day basis covering two 24 hour shifts</div>
-            </div>
-            <div class="list-item">
-                <div class="bullet">5)</div>
-                <div style="text-align: justify;">Control of allied functions like media, relay of communication in right perspective, delay analysis, Root Cause drill downs, forecast of effects of change and control of extra scopes including a small additional shutdown in the RFCC during the same window; using effective analytics and powerful communications</div>
-            </div>
-            <div class="list-item">
-                <div class="bullet">6)</div>
-                <div style="text-align: justify;">22 week progress reporting in the pre shut down period for control of progress related to engineering functions, procedures (QC/HSE/Etc), preparations tracking and reporting, mobilization of resources and readiness reviews in the run up to the commencement of the shutdowns</div>
-            </div>
-            <div class="list-item">
-                <div class="bullet">7)</div>
-                <div style="text-align: justify;">Control of value of work done using proactive analytics and effective communication</div>
-            </div>
+            <div class="list-item"><div class="bullet">1)</div><div style="text-align: justify;">1200 Work Packs developed &amp; implemented from the scratch during a 5-month long planning period consisting of but not limited to method statements, blind lists, rigging plans, schedules, resource plans, rescue plans, Task Risk Assessments, permit backups, Flange Tightening Records, drawings, material lists, data sheets, etc.</div></div>
+            <div class="list-item"><div class="bullet">2)</div><div style="text-align: justify;">30000 activity integrated planning schedule developed and successfully implemented, updated using Primavera (18.2) on a daily basis</div></div>
+            <div class="list-item"><div class="bullet">3)</div><div style="text-align: justify;">Interface planning with parallel upgradation being done by EPC contractor (SAMSUNG) for all the effected pieces of main equipment on the site. The most intricate being one of the largest crude columns of the world (dia 10m x height 93m) with trays replacement and ASME-R stamp</div></div>
+            <div class="list-item"><div class="bullet">4)</div><div style="text-align: justify;">Reporting and controlling the shutdowns on day-to-day basis covering two 24-hour shifts</div></div>
+            <div class="list-item"><div class="bullet">5)</div><div style="text-align: justify;">Control of allied functions like media, relay of communication in right perspective, delay analysis, Root Cause drill downs, forecast of effects of change and control of extra scopes including a small additional shutdown in the RFCC during the same window; using effective analytics and powerful communications</div></div>
+            <div class="list-item"><div class="bullet">6)</div><div style="text-align: justify;">22-week progress reporting in the pre shut down period for control of progress related to engineering functions, procedures (QC/HSE/Etc), preparations tracking and reporting, mobilization of resources and readiness reviews in the run up to the commencement of the shutdowns</div></div>
+            <div class="list-item"><div class="bullet">7)</div><div style="text-align: justify;">Control of value of work done using proactive analytics and effective communication</div></div>
         </div>
-    </div>
 
-    <!-- Second Section -->
-    <div class="section">
-        <div class="header-title">@ Arabian International Special Technical Services – Abu Dhabi</div>
-        <div class="header-line"></div>
-        <div class="exec-summary">EXECUTIVE SUMMARY</div>
+        <p style="text-align: justify;">Project commercial closure remote assistance (April-Nov 2020) during COVID-19 pandemic from Base in Mumbai. Regular assistance to AISTS on outstanding settlement issues related to Extension of Time and additional claims for works done beyond the official scope of works.</p>
 
-        <p style="text-align: justify; margin-bottom: 0;">Project commercial closure remote assistance (April-Nov 2020) during COVID-19 pandemic from Base in Mumbai. Regular assistance to AISTS on outstanding settlement issues related to Extension of Time and additional claims for works done beyond the official scope of works.</p>
+        <p class="mb-5" style="text-align: justify;">Planning Department @ RRW TA 2019:</p>
+
+        <div class="image-row">
+            <img
+                src="{{ url_for('static', filename='stota_05_img1.jpg') }}"
+                alt="Planning Department engineers working at the ADNOC Ruwais Refinery West TA 2019 control room office"
+                class="doc-image img-1"
+                onerror="this.onerror=null;this.src='https://placehold.co/887x665/e6f2f1/005e4d?text=stota_05_img1.jpg';"
+            >
+            <img
+                src="{{ url_for('static', filename='stota_05_img2.jpg') }}"
+                alt="Opposite view of the RRW TA 2019 planning room showing team workstations, wall schedules, and turnaround binders"
+                class="doc-image img-2"
+                onerror="this.onerror=null;this.src='https://placehold.co/966x725/e6f2f1/005e4d?text=stota_05_img2.jpg';"
+            >
+        </div>
     </div>
 </div>
 
