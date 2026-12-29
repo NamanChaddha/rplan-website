@@ -147,5 +147,8 @@ def about():  # <--- url_for('check_prof') looks for THIS name
 @app.route('/media_links')
 def media():  # <--- url_for('check_prof') looks for THIS name
     return render_template('media_links.html')
+@app.route('/manu_01')
+def manu_01():  # <--- url_for('check_prof') looks for THIS name
+    return render_template('manu_01.html')
 if __name__ == '__main__':
     app.run(debug=True)
