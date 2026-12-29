@@ -1,16 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resume Extract</title>
+    <title>STO/TA 12 | DAYNITE Engineers</title>
     <style>
         /* Modern, elegant geometric font */
         @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&display=swap');
 
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            /* Twilight purple to blue gradient background */
+            /* Teal gradient background */
             background: linear-gradient(135deg, #00605c 0%, #126e6c 100%);
             font-family: 'Poppins', sans-serif;
             font-size: 13px;
@@ -27,7 +30,7 @@
             width: 100%;
             max-width: 850px;
             margin: 0 auto;
-            
+
             /* Glassmorphism Effect */
             background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(12px);
@@ -47,7 +50,7 @@
         }
 
         .header-title {
-            color: #4a5568; 
+            color: #4a5568;
             font-size: 16px;
             font-weight: 700;
             margin-bottom: 8px;
@@ -87,7 +90,7 @@
             margin-bottom: 20px;
             font-weight: 300;
         }
-        
+
         b {
             font-weight: 600;
             color: #1a202c;
@@ -96,7 +99,7 @@
         .mb-5 { margin-bottom: 8px; }
         .mb-2 { margin-bottom: 4px; }
         .mb-20 { margin-bottom: 30px; }
-        
+
         .list-container {
             margin-top: 15px;
             margin-bottom: 25px;
@@ -104,7 +107,7 @@
             padding: 20px;
             border-radius: 12px;
             border-left: 4px solid #007157;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
         }
 
         .list-item {
@@ -119,14 +122,62 @@
 
         .bullet {
             color: #007157;
-            width: 25px;
+            width: 30px;
             flex-shrink: 0;
             font-weight: 600;
+        }
+
+        .image-row-top {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-top: 25px;
+        }
+
+        .image-row-bottom {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-top: 16px;
+        }
+
+        .img-1 { flex: 0.5643 1 0%; min-width: 0; }
+        .img-2 { flex: 1.3264 1 0%; min-width: 0; }
+        .img-3 { flex: 0.5692 1 0%; min-width: 0; }
+        .img-4 { flex: 0.5586 1 0%; min-width: 0; }
+        .img-5 { flex: 1.7921 1 0%; min-width: 0; }
+        .img-6 { flex: 0.5728 1 0%; min-width: 0; }
+
+        .doc-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
         }
 
         /* Spellcheck lines removed by forcing text-decoration to none */
         .spellcheck-red, .spellcheck-blue {
             text-decoration: none !important;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 24px 12px;
+            }
+            .container {
+                padding: 30px 22px;
+                border-radius: 16px;
+            }
+            .image-row-top,
+            .image-row-bottom {
+                flex-direction: column;
+            }
+            .img-1, .img-2, .img-3, .img-4, .img-5, .img-6 {
+                flex: none;
+                width: 100%;
+                max-width: 340px;
+            }
         }
     </style>
 </head>
@@ -138,15 +189,57 @@
         <div class="header-line"></div>
         <div class="exec-summary">EXECUTIVE SUMMARY</div>
 
-        <p class="dark-blue bold-italic-underline mb-20">|PERIOD - Dec 2025 - Mar 2026 (4 Months)</p>
-        
-        <p>Major Revamp- <b>Paradeep Phosphates Ltd. (Formerly Juwari Agro Ltd) - GOA</b></p>
+        <p class="dark-blue bold-italic-underline mb-20">PERIOD &ndash; Dec 2025 &ndash; Mar 2026 (4 Months)</p>
+
+        <p style="text-align: justify;">Major Revamp- <b>Paradeep Phosphates Ltd. (Formerly Juwari Agro Ltd) - GOA</b></p>
 
         <p style="text-align: justify;">On the job monitoring of daily progress for DECPL scopes Involved multi entity, multi interface project schedule detailed on L4 involving all the various disciplines including all stakeholders (PPL, SEIMENS, MCS, Worley, DECPL etc) and its seamless, integration, conversion and communication (both directions) with into MPP/MPX/XER format followed by shift wise monitoring.</p>
 
-        <p style="text-align: justify;">Challenge on this revamp (shutdown with integration) included one Turbine replacement alongside addition of new equipment (Column) on the existing trains and working within constrained old assets. Schedule of works called for parallel monitoring of all original and emergent works. Apart from the heavy lifts within the plant, the job called for about 22000 Inch Dia shop & Field piping.</p>
+        <p style="text-align: justify;">Challenge on this revamp (shutdown with integration) included one Turbine replacement alongside addition of new equipment (Column) on the existing trains and working within constrained old assets. Schedule of works called for parallel monitoring of all original and emergent works. Apart from the heavy lifts within the plant, the job called for about 22000 Inch Dia shop &amp; Field piping.</p>
 
-        <p style="text-align: justify; margin-bottom: 0;">Most striking accomplishment included reporting of progress on shift wise commitment and relay of the dashboards online every shift including downloadable (word Press) reports circulation in non-editable formats.</p>
+        <p style="text-align: justify; margin-bottom: 25px;">Most striking accomplishment included reporting of progress on shift wise commitment and relay of the dashboards online every shift including downloadable (word Press) reports circulation in non-editable formats.</p>
+
+        <div class="image-row-top">
+            <img
+                src="{{ url_for('static', filename='stota_12_img1.png') }}"
+                alt="Mobile heavy-lift crane positioned inside the Paradeep Phosphates Ltd. plant in Goa during major revamp"
+                class="doc-image img-1"
+                onerror="this.onerror=null;this.src='https://placehold.co/180x319/e6f2f1/005e4d?text=stota_12_img1.png';"
+            >
+            <img
+                src="{{ url_for('static', filename='stota_12_img2.png') }}"
+                alt="Daytime view of the Paradeep Phosphates Ltd. Goa plant columns and structures"
+                class="doc-image img-2"
+                onerror="this.onerror=null;this.src='https://placehold.co/317x239/e6f2f1/005e4d?text=stota_12_img2.png';"
+            >
+            <img
+                src="{{ url_for('static', filename='stota_12_img3.png') }}"
+                alt="Nighttime shift monitoring inside the illuminated process plant at Paradeep Phosphates Ltd. Goa"
+                class="doc-image img-3"
+                onerror="this.onerror=null;this.src='https://placehold.co/181x318/e6f2f1/005e4d?text=stota_12_img3.png';"
+            >
+        </div>
+
+        <div class="image-row-bottom">
+            <img
+                src="{{ url_for('static', filename='stota_12_img4.png') }}"
+                alt="Heavy-lift crane setup beside existing plant structures at Paradeep Phosphates Ltd. Goa"
+                class="doc-image img-4"
+                onerror="this.onerror=null;this.src='https://placehold.co/143x256/e6f2f1/005e4d?text=stota_12_img4.png';"
+            >
+            <img
+                src="{{ url_for('static', filename='stota_12_img5.png') }}"
+                alt="On-site team reviewing schedule and progress on a laptop inside the process unit platform"
+                class="doc-image img-5"
+                onerror="this.onerror=null;this.src='https://placehold.co/319x178/e6f2f1/005e4d?text=stota_12_img5.png';"
+            >
+            <img
+                src="{{ url_for('static', filename='stota_12_img6.png') }}"
+                alt="Site engineers beside scaffolded vessel lifting operation during the Paradeep Phosphates Ltd. revamp"
+                class="doc-image img-6"
+                onerror="this.onerror=null;this.src='https://placehold.co/122x213/e6f2f1/005e4d?text=stota_12_img6.png';"
+            >
+        </div>
     </div>
 </div>
 
