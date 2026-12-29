@@ -3,13 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resume Extract</title>
+    <title>EPCM 02 | Kentech International</title>
     <style>
         /* Modern, elegant geometric font */
         @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&display=swap');
 
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            /* Twilight purple to blue gradient background */
+            /* Teal gradient background */
             background: linear-gradient(135deg, #00605c 0%, #126e6c 100%);
             font-family: 'Poppins', sans-serif;
             font-size: 13px;
@@ -26,7 +30,7 @@
             width: 100%;
             max-width: 850px;
             margin: 0 auto;
-            
+
             /* Glassmorphism Effect */
             background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(12px);
@@ -46,7 +50,7 @@
         }
 
         .header-title {
-            color: #4a5568; 
+            color: #4a5568;
             font-size: 16px;
             font-weight: 700;
             margin-bottom: 8px;
@@ -86,7 +90,7 @@
             margin-bottom: 20px;
             font-weight: 300;
         }
-        
+
         b {
             font-weight: 600;
             color: #1a202c;
@@ -95,7 +99,7 @@
         .mb-5 { margin-bottom: 8px; }
         .mb-2 { margin-bottom: 4px; }
         .mb-20 { margin-bottom: 30px; }
-        
+
         .list-container {
             margin-top: 15px;
             margin-bottom: 25px;
@@ -103,7 +107,7 @@
             padding: 20px;
             border-radius: 12px;
             border-left: 4px solid #007157;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
         }
 
         .list-item {
@@ -118,14 +122,59 @@
 
         .bullet {
             color: #007157;
-            width: 25px;
+            width: 30px;
             flex-shrink: 0;
             font-weight: 600;
+        }
+
+        .image-row-top {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-top: 25px;
+        }
+
+        .image-row-bottom {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-top: 16px;
+        }
+
+        .img-1 { flex: 1.3333 1 0%; min-width: 0; }
+        .img-2 { flex: 1.505 1 0%; min-width: 0; }
+        .img-3 { flex: 1.3333 1 0%; min-width: 0; }
+        .img-4 { flex: 1.3368 1 0%; min-width: 0; }
+
+        .doc-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
         }
 
         /* Spellcheck lines removed by forcing text-decoration to none */
         .spellcheck-red, .spellcheck-blue {
             text-decoration: none !important;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 24px 12px;
+            }
+            .container {
+                padding: 30px 22px;
+                border-radius: 16px;
+            }
+            .image-row-top,
+            .image-row-bottom {
+                flex-direction: column;
+            }
+            .img-1, .img-2, .img-3, .img-4 {
+                flex: none;
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -133,23 +182,53 @@
 
 <div class="container">
     <div class="section">
-        <div class="header-title">@ Kentech International – Qatar</div>
+        <div class="header-title">@ Kentech International &ndash; Qatar</div>
         <div class="header-line"></div>
         <div class="exec-summary">EXECUTIVE SUMMARY</div>
 
-        <p class="dark-blue bold-italic-underline mb-2">PERIOD - May 2008 - September 2009 (1 year 5 months)</p>
-        
-        <p class="dark-blue mb-20"><b>Testimonials:</b> Mr. Steve Humphreys - Group Director (Middle East)</p>
+        <p class="dark-blue bold-italic-underline mb-20">PERIOD - May 2008 - September 2009 (1 year 5 months)</p>
 
-        <p>Led Project Controls (Planning and Contract control) for Effluent Treatment Plant of Pearl GTL (C8) Project Type: EPC (Scope -E&I, HVAC & Fire Fighting systems)<br>
-        Location: <b>Shell's Pearl GTL Project; Contract - C8 Portion</b></p>
-        
-        <p>Client- QSGTL; Contractor- O2Pearl (Violia, Saipem & Al-Jaber Consortium); PMC - KBR<br>
-        Scheduling Premise: P3 exclusively</p>
+        <p class="dark-blue mb-20"><b style="color: #005e4d; font-weight: 700;">Testimonials:</b> Mr. Steve Humphreys &ndash; Group Director (Middle East)</p>
 
-        <p>Led the Project Planning & Control department for Electrical, Instrumentation, HVAC and FireWater portions of the work as per KQTS contract with the client -Value US$ 20 Million.</p>
+        <p class="mb-2" style="text-align: justify;">Led Project Controls (Planning and Contract control) for Effluent Treatment Plant of Pearl GTL (C8) Project Type: EPC (Scope -E&amp;I, HVAC &amp; Fire Fighting systems)</p>
 
-        <p style="text-align: justify; margin-bottom: 25px;">Planning exercise included <b>construction through commissioning</b> of the portion C8 of the plant including handover of systems as per the pre-set handover schedule. Critical portions of the units included the OSS (Substation), FAR (Field Auxiliary Room), the Chemical Storage Building, RO’s (Reverse Osmosis Skids), the UFs (Ultra filtration plants), the Bio Treaters and other sections of the ETP. Piping Scope including construction to commissioning of CS and FRP Fire water pipeline of approx. 20km (max dia 60”) including all headers, monitors, sprinklers, jockey pump and other accessories.</p>
+        <p style="text-align: justify;">Location: <b>Shell's Pearl GTL Project; Contract - C8 Portion</b></p>
+
+        <p style="text-align: justify;">Client- QSGTL; Contractor- O2Pearl (Violia, Saipem &amp; Al-Jaber Consortium); PMC - KBR Scheduling Premise: P3 exclusively</p>
+
+        <p style="text-align: justify;">Led the Project Planning &amp; Control department for Electrical, Instrumentation, HVAC and Fire Water portions of the work as per KQTS contract with the client &ndash;Value US$ 20 Million.</p>
+
+        <p style="text-align: justify; margin-bottom: 25px;">Planning exercise included <b>construction through commissioning</b> of the portion C8 of the plant including handover of systems as per the pre-set handover schedule. Critical portions of the units included the OSS (Substation), FAR (Field Auxiliary Room), the Chemical Storage Building, RO&rsquo;s (Reverse Osmosis Skids), the UFs (Ultra filtration plants), the Bio Treaters and other sections of the ETP. Piping Scope including construction to commissioning of CS and FRP Fire water pipeline of approx. 20km (max dia 60&rdquo;) including all headers, monitors, sprinklers, jockey pump and other accessories.</p>
+
+        <div class="image-row-top">
+            <img
+                src="{{ url_for('static', filename='epcm_02_img1.jpg') }}"
+                alt="Kentech O2 Pearl Project site office showing Rishi Chaddha Project Control Manager and Abdul Matheen Planning Engineer nameplates"
+                class="doc-image img-1"
+                onerror="this.onerror=null;this.src='https://placehold.co/656x492/e6f2f1/005e4d?text=epcm_02_img1.jpg';"
+            >
+            <img
+                src="{{ url_for('static', filename='epcm_02_img2.jpg') }}"
+                alt="Kentech project team on site at Pearl GTL Effluent Treatment Plant in Qatar"
+                class="doc-image img-2"
+                onerror="this.onerror=null;this.src='https://placehold.co/751x499/e6f2f1/005e4d?text=epcm_02_img2.jpg';"
+            >
+        </div>
+
+        <div class="image-row-bottom">
+            <img
+                src="{{ url_for('static', filename='epcm_02_img3.jpg') }}"
+                alt="On-site project team briefing near concrete structures and scaffolding at Pearl GTL C8"
+                class="doc-image img-3"
+                onerror="this.onerror=null;this.src='https://placehold.co/644x483/e6f2f1/005e4d?text=epcm_02_img3.jpg';"
+            >
+            <img
+                src="{{ url_for('static', filename='epcm_02_img4.png') }}"
+                alt="Project controls team office gathering with RFSU Sections and Key Single Line drawings posted on wall"
+                class="doc-image img-4"
+                onerror="this.onerror=null;this.src='https://placehold.co/512x383/e6f2f1/005e4d?text=epcm_02_img4.png';"
+            >
+        </div>
     </div>
 </div>
 
