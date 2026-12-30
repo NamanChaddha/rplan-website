@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Certifications | rPLAN</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -58,11 +59,6 @@
             background: linear-gradient(to right, transparent, #30363d, transparent);
         }
     </style>
-    <script>
-    function openPDF(pdfUrl) {
-        window.open(pdfUrl, '_blank');
-    }
-    </script>
 </head>
 <body class="bg-[#0d1117] text-gray-300">
 
@@ -83,7 +79,7 @@
             <hr class="divider my-16">
 
             <!-- Professional Certifications Section -->
-             <div class="text-center mb-16">
+            <div class="text-center mb-16">
                 <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl section-title">Professional Certifications</h2>
             </div>
 
@@ -97,7 +93,7 @@
                         <p class="text-gray-400 mt-3 text-sm">License: 1578012</p>
                         <p class="text-gray-400 text-sm">Issued: February 2013</p>
                     </div>
-                    <a href="static/pmi1.pdf" target="_blank" class="mt-auto inline-block text-center bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-600/20 w-full mt-4">View Certificate</a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='pmi1.pdf') }}')" class="mt-auto inline-block text-center bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-600/20 w-full mt-4">View Certificate</a>
                 </div>
 
                 <!-- PMI-SP Certification -->
@@ -108,7 +104,7 @@
                         <p class="text-gray-400 mt-3 text-sm">License: 1681129</p>
                         <p class="text-gray-400 text-sm">Issued: December 2013</p>
                     </div>
-                    <a href="static/scheduling.pdf" target="_blank" class="mt-auto inline-block text-center bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-600/20 w-full mt-4">View Certificate</a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='scheduling.pdf') }}')" class="mt-auto inline-block text-center bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-600/20 w-full mt-4">View Certificate</a>
                 </div>
                 
                 <!-- The Basics of Scrum -->
@@ -116,9 +112,9 @@
                     <div class="card-content">
                         <h3 class="text-xl font-bold text-white">The Basics of Scrum</h3>
                         <p class="text-sm text-teal-400 mt-1">Project Management Institute</p>
-                         <p class="text-gray-400 mt-3 text-sm">Issued: November 2024</p>
+                        <p class="text-gray-400 mt-3 text-sm">Issued: November 2024</p>
                     </div>
-                    <a href="static/pmi3.pdf" target="_blank" class="mt-auto inline-block text-center bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-600/20 w-full mt-4">View Certificate</a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='pmi3.pdf') }}')" class="mt-auto inline-block text-center bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-600/20 w-full mt-4">View Certificate</a>
                 </div>
 
                 <!-- Data Landscape of GenAI -->
@@ -126,9 +122,9 @@
                     <div class="card-content">
                         <h3 class="text-xl font-bold text-white">Data Landscape of GenAI for Project Managers</h3>
                         <p class="text-sm text-teal-400 mt-1">Project Management Institute</p>
-                         <p class="text-gray-400 mt-3 text-sm">Issued: November 2024</p>
+                        <p class="text-gray-400 mt-3 text-sm">Issued: November 2024</p>
                     </div>
-                    <a href="static/pmi4.pdf" target="_blank" class="mt-auto inline-block text-center bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-600/20 w-full mt-4">View Certificate</a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='pmi4.pdf') }}')" class="mt-auto inline-block text-center bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-600/20 w-full mt-4">View Certificate</a>
                 </div>
 
                 <!-- Generative AI Overview -->
@@ -138,44 +134,47 @@
                         <p class="text-sm text-teal-400 mt-1">Project Management Institute</p>
                         <p class="text-gray-400 mt-3 text-sm">Issued: November 2024</p>
                     </div>
-                    <a href="static/pmi5.pdf" class="mt-auto inline-block text-center bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-600/20 w-full mt-4">View Certificate</a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='pmi5.pdf') }}')" class="mt-auto inline-block text-center bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-600/20 w-full mt-4">View Certificate</a>
                 </div>
-                <!--Power bi udemy-->
+
+                <!-- Power BI Udemy -->
                 <div class="certificate-card bg-gray-800/50 rounded-lg shadow-lg p-6" style="animation-delay: 0.8s;">
                     <div class="card-content">
                         <h3 class="text-xl font-bold text-white">Power BI Data Analyst</h3>
                         <p class="text-sm text-teal-400 mt-1">Udemy</p>
                         <p class="text-gray-400 mt-3 text-sm">Issued: September 2026</p>
                     </div>
-                    <a href="static/pmi6.pdf)" onclick="openPDF('{{ url_for('static', filename='power_bi_certificate.pdf') }}')" class="mt-auto inline-block text-center bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-600/20 w-full mt-4">View Certificate</a>           
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='power_bi_certificate.pdf') }}')" class="mt-auto inline-block text-center bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-600/20 w-full mt-4">View Certificate</a>
                 </div>
 
-                <!--sap udemy-->
+                <!-- SAP Udemy -->
                 <div class="certificate-card bg-gray-800/50 rounded-lg shadow-lg p-6" style="animation-delay: 0.8s;">
                     <div class="card-content">
                         <h3 class="text-xl font-bold text-white">SAP Plant Maintenance (PM) Training</h3>
                         <p class="text-sm text-teal-400 mt-1">Udemy</p>
                         <p class="text-gray-400 mt-3 text-sm">Issued: May 2023</p>
                     </div>
-                    <a href="static/pmi7.pdf" onclick="openPDF('{{ url_for('static', filename='sap_certificate.pdf') }}')" class="mt-auto inline-block text-center bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-600/20 w-full mt-4">View Certificate</a>           
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='sap_certificate.pdf') }}')" class="mt-auto inline-block text-center bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-600/20 w-full mt-4">View Certificate</a>
                 </div>
-                <!--pmi rmp udemy-->
+
+                <!-- PMI RMP Udemy -->
                 <div class="certificate-card bg-gray-800/50 rounded-lg shadow-lg p-6" style="animation-delay: 0.8s;">
                     <div class="card-content">
                         <h3 class="text-xl font-bold text-white">PMI-RMP Risk Management Course</h3>
                         <p class="text-sm text-teal-400 mt-1">Udemy</p>
                         <p class="text-gray-400 mt-3 text-sm">Issued: June 2021</p>
                     </div>
-                    <a href="static/pmi7.pdf" onclick="openPDF('{{ url_for('static', filename='pmi_rmp_prep_course.pdf') }}')" class="mt-auto inline-block text-center bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-600/20 w-full mt-4">View Certificate</a>           
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='pmi_rmp_prep_course.pdf') }}')" class="mt-auto inline-block text-center bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-600/20 w-full mt-4">View Certificate</a>
                 </div>
+
                 <!-- Talking to AI -->
                 <div class="certificate-card bg-gray-800/50 rounded-lg shadow-lg p-6" style="animation-delay: 0.6s;">
                     <div class="card-content">
                         <h3 class="text-xl font-bold text-white">Talking to AI: Prompt Engineering for Project Managers</h3>
                         <p class="text-sm text-teal-400 mt-1">Project Management Institute</p>
-                         <p class="text-gray-400 mt-3 text-sm">Issued: November 2024</p>
+                        <p class="text-gray-400 mt-3 text-sm">Issued: November 2024</p>
                     </div>
-                    <a href="static/pmi6.pdf" target="_blank" class="mt-auto inline-block text-center bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-600/20 w-full mt-4">View Certificate</a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='pmi6.pdf') }}')" class="mt-auto inline-block text-center bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-600/20 w-full mt-4">View Certificate</a>
                 </div>
 
                 <!-- Introduction to Cognitive Project Management in AI -->
@@ -185,7 +184,7 @@
                         <p class="text-sm text-teal-400 mt-1">Project Management Institute</p>
                         <p class="text-gray-400 mt-3 text-sm">Issued: July 2025</p>
                     </div>
-                    <a href="static/pmi7.pdf" target="_blank" class="mt-auto inline-block text-center bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-600/20 w-full mt-4">View Certificate</a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='pmi7.pdf') }}')" class="mt-auto inline-block text-center bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-600/20 w-full mt-4">View Certificate</a>
                 </div>
                 
                 <!-- PMI Citizen Developer™ Practitioner Skills -->
@@ -195,16 +194,16 @@
                         <p class="text-sm text-teal-400 mt-1">Project Management Institute</p>
                         <p class="text-gray-400 mt-3 text-sm">Issued: August 2025</p>
                     </div>
-                    <a href="static/pmi8.pdf" target="_blank" class="mt-auto inline-block text-center bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-600/20 w-full mt-4">View Certificate</a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='pmi8.pdf') }}')" class="mt-auto inline-block text-center bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-600/20 w-full mt-4">View Certificate</a>
                 </div>
                 
-                 <!-- Roser Systems -->
+                <!-- Roser Systems -->
                 <div class="certificate-card bg-gray-800/50 rounded-lg shadow-lg p-6" style="animation-delay: 0.9s;">
                     <div class="card-content">
                         <h3 class="text-xl font-bold text-white">Roser Systems</h3>
                         <p class="text-sm text-teal-400 mt-1">RoserConsys B.V.</p>
-                         <p class="text-gray-400 mt-3 text-sm">License: WVB1-209</p>
-                        <p class="text-gray-400 text-sm">Issued: March 2013 </p>
+                        <p class="text-gray-400 mt-3 text-sm">License: WVB1-209</p>
+                        <p class="text-gray-400 text-sm">Issued: March 2013</p>
                     </div>
                     <a href="#" class="mt-auto inline-block text-center bg-gray-600 text-white font-bold py-2 px-4 rounded-lg cursor-not-allowed w-full mt-4">View Certificate</a>
                 </div>
@@ -221,6 +220,131 @@
         </div>
     </footer>
 
+    <!-- Secure PDF Viewer Modal -->
+    <div id="pdfModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden z-[9999] flex items-center justify-center">
+        <div class="relative w-[92%] h-[92%] bg-[#0d1117] border border-gray-700 rounded-xl overflow-hidden shadow-2xl flex flex-col">
+            
+            <!-- Header Bar -->
+            <div class="flex justify-between items-center p-4 bg-gray-800 border-b border-gray-700">
+                <h3 class="text-teal-400 font-bold tracking-wider">RPLAN DOCUMENT VIEWER</h3>
+                <button onclick="closePDF()" class="w-8 h-8 rounded-full bg-red-600 hover:bg-red-700 text-white flex justify-center items-center text-xl transition-colors">
+                    &times;
+                </button>
+            </div>
+
+            <!-- Scrollable PDF Canvas Container -->
+            <div id="pdfContainer" class="flex-1 w-full overflow-y-auto p-4 flex flex-col items-center gap-6 bg-gray-900/50 select-none" oncontextmenu="return false;">
+                <!-- Rendered PDF pages will appear here -->
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- Secure PDF.js Rendering Logic ---
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+        let currentPDF = null;
+        let currentRenderId = 0;
+
+        window.openPDF = async function(file) {
+            const modal = document.getElementById("pdfModal");
+            const container = document.getElementById("pdfContainer");
+            const renderId = ++currentRenderId;
+
+            if (currentPDF) {
+                currentPDF.destroy();
+                currentPDF = null;
+            }
+
+            container.innerHTML = '<div id="pdfStatus" class="text-teal-400 font-bold mt-10 animate-pulse">Loading Document securely...</div>';
+            modal.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+
+            try {
+                const loadingTask = pdfjsLib.getDocument(file);
+                const pdf = await loadingTask.promise;
+
+                if (renderId !== currentRenderId) {
+                    pdf.destroy();
+                    return;
+                }
+                currentPDF = pdf;
+
+                const statusEl = document.getElementById("pdfStatus");
+                const MAX_DISPLAY_WIDTH = 1400;
+                const MAX_CANVAS_SIDE = 4096;
+
+                for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+                    if (renderId !== currentRenderId) return;
+
+                    if (statusEl) {
+                        statusEl.textContent = `Rendering page ${pageNum} of ${pdf.numPages}...`;
+                    }
+
+                    const page = await pdf.getPage(pageNum);
+                    const baseViewport = page.getViewport({ scale: 1 });
+                    const scale = Math.min(
+                        1.5,
+                        MAX_DISPLAY_WIDTH / baseViewport.width,
+                        MAX_CANVAS_SIDE / baseViewport.width,
+                        MAX_CANVAS_SIDE / baseViewport.height
+                    );
+                    const viewport = page.getViewport({ scale: scale > 0 ? scale : 1 });
+
+                    const canvas = document.createElement('canvas');
+                    canvas.className = 'shadow-xl max-w-full h-auto bg-white pointer-events-none rounded';
+                    canvas.width = Math.floor(viewport.width);
+                    canvas.height = Math.floor(viewport.height);
+
+                    const context = canvas.getContext('2d');
+                    await page.render({ canvasContext: context, viewport }).promise;
+
+                    if (renderId !== currentRenderId) return;
+
+                    container.appendChild(canvas);
+                }
+
+                if (statusEl) statusEl.remove();
+            } catch (error) {
+                if (renderId !== currentRenderId) return;
+                console.error('Error loading/rendering PDF:', file, error);
+                container.innerHTML = `<div class="text-red-400 font-bold mt-10 text-center px-4">
+                    Page yet to be resourced. Inconvenience regretted.
+                </div>`;
+            }
+        };
+
+        window.closePDF = function() {
+            currentRenderId++;
+            document.getElementById("pdfModal").classList.add("hidden");
+            document.getElementById("pdfContainer").innerHTML = '';
+            document.body.style.overflow = "auto";
+
+            if (currentPDF) {
+                currentPDF.destroy();
+                currentPDF = null;
+            }
+        };
+
+        const pdfModalEl = document.getElementById("pdfModal");
+        if (pdfModalEl) {
+            pdfModalEl.addEventListener("click", function(e) {
+                if (e.target === this) {
+                    closePDF();
+                }
+            });
+        }
+
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape") {
+                const modal = document.getElementById("pdfModal");
+                if (modal && !modal.classList.contains("hidden")) {
+                    closePDF();
+                }
+            }
+        });
+    </script>
+
 </body>
 </html>
-
