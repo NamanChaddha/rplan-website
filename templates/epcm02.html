@@ -1,236 +1,242 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EPCM 02 | Kentech International</title>
-    <style>
-        /* Modern, elegant geometric font */
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&display=swap');
+{% extends "base.html" %}
 
-        * {
-            box-sizing: border-box;
+{% block title %}EPCM 02 | Kentech International{% endblock %}
+
+{% block extra_css %}
+    .epcm-page,
+    .epcm-page *,
+    .epcm-page *::before,
+    .epcm-page *::after {
+        box-sizing: border-box;
+    }
+
+    .epcm-page {
+        /* Teal gradient background scoped to main content area */
+        background: linear-gradient(135deg, #00605c 0%, #126e6c 100%);
+        font-family: 'Poppins', sans-serif;
+        font-size: 13px;
+        line-height: 1.7;
+        color: #2d3748;
+        margin: 0;
+        padding: 60px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: calc(100vh - 64px);
+        width: 100%;
+    }
+
+    /* Renamed from .container to avoid conflicting with Tailwind's .container */
+    .epcm-page .resume-container {
+        width: 100%;
+        max-width: 850px;
+        margin: 0 auto;
+
+        /* Glassmorphism Effect */
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 24px;
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.25);
+        padding: 60px;
+    }
+
+    .epcm-page .section {
+        margin-bottom: 60px;
+    }
+
+    .epcm-page .section:last-child {
+        margin-bottom: 0;
+    }
+
+    .epcm-page .header-title {
+        color: #4a5568;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .epcm-page .header-line {
+        height: 4px;
+        background: linear-gradient(90deg, #00857a 0%, transparent 100%);
+        margin-bottom: 25px;
+        border-radius: 2px;
+    }
+
+    .epcm-page .exec-summary {
+        color: #ed64a6;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        margin-bottom: 30px;
+    }
+
+    .epcm-page .dark-blue {
+        color: #005e4d;
+    }
+
+    .epcm-page .bold-italic-underline {
+        font-weight: 700;
+        font-style: italic;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        text-decoration-color: #a0aec0;
+    }
+
+    .epcm-page p {
+        margin-top: 0;
+        margin-bottom: 20px;
+        font-weight: 300;
+    }
+
+    .epcm-page b {
+        font-weight: 600;
+        color: #1a202c;
+    }
+
+    .epcm-page .mb-5 { margin-bottom: 8px; }
+    .epcm-page .mb-2 { margin-bottom: 4px; }
+    .epcm-page .mb-20 { margin-bottom: 30px; }
+
+    .epcm-page .list-container {
+        margin-top: 15px;
+        margin-bottom: 25px;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 20px;
+        border-radius: 12px;
+        border-left: 4px solid #007157;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+    }
+
+    .epcm-page .list-item {
+        display: flex;
+        margin-bottom: 10px;
+        font-weight: 300;
+    }
+
+    .epcm-page .list-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .epcm-page .bullet {
+        color: #007157;
+        width: 30px;
+        flex-shrink: 0;
+        font-weight: 600;
+    }
+
+    .epcm-page .image-row-top {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        margin-top: 25px;
+    }
+
+    .epcm-page .image-row-bottom {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        margin-top: 16px;
+    }
+
+    .epcm-page .img-1 { flex: 1.3333 1 0%; min-width: 0; }
+    .epcm-page .img-2 { flex: 1.505 1 0%; min-width: 0; }
+    .epcm-page .img-3 { flex: 1.3333 1 0%; min-width: 0; }
+    .epcm-page .img-4 { flex: 1.3368 1 0%; min-width: 0; }
+
+    .epcm-page .doc-image {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Spellcheck lines removed by forcing text-decoration to none */
+    .epcm-page .spellcheck-red,
+    .epcm-page .spellcheck-blue {
+        text-decoration: none !important;
+    }
+
+    @media (max-width: 600px) {
+        .epcm-page {
+            padding: 24px 12px;
         }
-
-        body {
-            /* Teal gradient background */
-            background: linear-gradient(135deg, #00605c 0%, #126e6c 100%);
-            font-family: 'Poppins', sans-serif;
-            font-size: 13px;
-            line-height: 1.7;
-            color: #2d3748;
-            margin: 0;
-            padding: 60px 20px;
-            display: flex;
-            justify-content: center;
-            min-height: 100vh;
+        .epcm-page .resume-container {
+            padding: 30px 22px;
+            border-radius: 16px;
         }
-
-        .container {
+        .epcm-page .image-row-top,
+        .epcm-page .image-row-bottom {
+            flex-direction: column;
+        }
+        .epcm-page .img-1,
+        .epcm-page .img-2,
+        .epcm-page .img-3,
+        .epcm-page .img-4 {
+            flex: none;
             width: 100%;
-            max-width: 850px;
-            margin: 0 auto;
-
-            /* Glassmorphism Effect */
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            border-radius: 24px;
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.25);
-            padding: 60px;
         }
+    }
+{% endblock %}
 
-        .section {
-            margin-bottom: 60px;
-        }
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 
-        .section:last-child {
-            margin-bottom: 0;
-        }
+<div class="epcm-page">
+    <div class="resume-container">
+        <div class="section">
+            <div class="header-title">@ Kentech International &ndash; Qatar</div>
+            <div class="header-line"></div>
+            <div class="exec-summary">EXECUTIVE SUMMARY</div>
 
-        .header-title {
-            color: #4a5568;
-            font-size: 16px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
+            <p class="dark-blue bold-italic-underline mb-20">PERIOD - May 2008 - September 2009 (1 year 5 months)</p>
 
-        .header-line {
-            height: 4px;
-            background: linear-gradient(90deg, #00857a 0%, transparent 100%);
-            margin-bottom: 25px;
-            border-radius: 2px;
-        }
+            <p class="dark-blue mb-20"><b style="color: #005e4d; font-weight: 700;">Testimonials:</b> Mr. Steve Humphreys &ndash; Group Director (Middle East)</p>
 
-        .exec-summary {
-            color: #ed64a6;
-            font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            margin-bottom: 30px;
-        }
+            <p class="mb-2" style="text-align: justify;">Led Project Controls (Planning and Contract control) for Effluent Treatment Plant of Pearl GTL (C8) Project Type: EPC (Scope -E&amp;I, HVAC &amp; Fire Fighting systems)</p>
 
-        .dark-blue {
-            color: #005e4d;
-        }
+            <p style="text-align: justify;">Location: <b>Shell's Pearl GTL Project; Contract - C8 Portion</b></p>
 
-        .bold-italic-underline {
-            font-weight: 700;
-            font-style: italic;
-            text-decoration: underline;
-            text-underline-offset: 4px;
-            text-decoration-color: #a0aec0;
-        }
+            <p style="text-align: justify;">Client- QSGTL; Contractor- O2Pearl (Violia, Saipem &amp; Al-Jaber Consortium); PMC - KBR Scheduling Premise: P3 exclusively</p>
 
-        p {
-            margin-top: 0;
-            margin-bottom: 20px;
-            font-weight: 300;
-        }
+            <p style="text-align: justify;">Led the Project Planning &amp; Control department for Electrical, Instrumentation, HVAC and Fire Water portions of the work as per KQTS contract with the client &ndash;Value US$ 20 Million.</p>
 
-        b {
-            font-weight: 600;
-            color: #1a202c;
-        }
+            <p style="text-align: justify; margin-bottom: 25px;">Planning exercise included <b>construction through commissioning</b> of the portion C8 of the plant including handover of systems as per the pre-set handover schedule. Critical portions of the units included the OSS (Substation), FAR (Field Auxiliary Room), the Chemical Storage Building, RO&rsquo;s (Reverse Osmosis Skids), the UFs (Ultra filtration plants), the Bio Treaters and other sections of the ETP. Piping Scope including construction to commissioning of CS and FRP Fire water pipeline of approx. 20km (max dia 60&rdquo;) including all headers, monitors, sprinklers, jockey pump and other accessories.</p>
 
-        .mb-5 { margin-bottom: 8px; }
-        .mb-2 { margin-bottom: 4px; }
-        .mb-20 { margin-bottom: 30px; }
+            <div class="image-row-top">
+                <img
+                    src="{{ url_for('static', filename='epcm_02_img1.jpg') }}"
+                    alt="Kentech O2 Pearl Project site office showing Rishi Chaddha Project Control Manager and Abdul Matheen Planning Engineer nameplates"
+                    class="doc-image img-1"
+                    onerror="this.onerror=null;this.src='https://placehold.co/656x492/e6f2f1/005e4d?text=epcm_02_img1.jpg';"
+                >
+                <img
+                    src="{{ url_for('static', filename='epcm_02_img2.jpg') }}"
+                    alt="Kentech project team on site at Pearl GTL Effluent Treatment Plant in Qatar"
+                    class="doc-image img-2"
+                    onerror="this.onerror=null;this.src='https://placehold.co/751x499/e6f2f1/005e4d?text=epcm_02_img2.jpg';"
+                >
+            </div>
 
-        .list-container {
-            margin-top: 15px;
-            margin-bottom: 25px;
-            background: rgba(255, 255, 255, 0.6);
-            padding: 20px;
-            border-radius: 12px;
-            border-left: 4px solid #007157;
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
-        }
-
-        .list-item {
-            display: flex;
-            margin-bottom: 10px;
-            font-weight: 300;
-        }
-
-        .list-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .bullet {
-            color: #007157;
-            width: 30px;
-            flex-shrink: 0;
-            font-weight: 600;
-        }
-
-        .image-row-top {
-            display: flex;
-            gap: 16px;
-            align-items: center;
-            margin-top: 25px;
-        }
-
-        .image-row-bottom {
-            display: flex;
-            gap: 16px;
-            align-items: center;
-            margin-top: 16px;
-        }
-
-        .img-1 { flex: 1.3333 1 0%; min-width: 0; }
-        .img-2 { flex: 1.505 1 0%; min-width: 0; }
-        .img-3 { flex: 1.3333 1 0%; min-width: 0; }
-        .img-4 { flex: 1.3368 1 0%; min-width: 0; }
-
-        .doc-image {
-            width: 100%;
-            height: auto;
-            display: block;
-            border-radius: 12px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-        }
-
-        /* Spellcheck lines removed by forcing text-decoration to none */
-        .spellcheck-red, .spellcheck-blue {
-            text-decoration: none !important;
-        }
-
-        @media (max-width: 600px) {
-            body {
-                padding: 24px 12px;
-            }
-            .container {
-                padding: 30px 22px;
-                border-radius: 16px;
-            }
-            .image-row-top,
-            .image-row-bottom {
-                flex-direction: column;
-            }
-            .img-1, .img-2, .img-3, .img-4 {
-                flex: none;
-                width: 100%;
-            }
-        }
-    </style>
-</head>
-<body>
-
-<div class="container">
-    <div class="section">
-        <div class="header-title">@ Kentech International &ndash; Qatar</div>
-        <div class="header-line"></div>
-        <div class="exec-summary">EXECUTIVE SUMMARY</div>
-
-        <p class="dark-blue bold-italic-underline mb-20">PERIOD - May 2008 - September 2009 (1 year 5 months)</p>
-
-        <p class="dark-blue mb-20"><b style="color: #005e4d; font-weight: 700;">Testimonials:</b> Mr. Steve Humphreys &ndash; Group Director (Middle East)</p>
-
-        <p class="mb-2" style="text-align: justify;">Led Project Controls (Planning and Contract control) for Effluent Treatment Plant of Pearl GTL (C8) Project Type: EPC (Scope -E&amp;I, HVAC &amp; Fire Fighting systems)</p>
-
-        <p style="text-align: justify;">Location: <b>Shell's Pearl GTL Project; Contract - C8 Portion</b></p>
-
-        <p style="text-align: justify;">Client- QSGTL; Contractor- O2Pearl (Violia, Saipem &amp; Al-Jaber Consortium); PMC - KBR Scheduling Premise: P3 exclusively</p>
-
-        <p style="text-align: justify;">Led the Project Planning &amp; Control department for Electrical, Instrumentation, HVAC and Fire Water portions of the work as per KQTS contract with the client &ndash;Value US$ 20 Million.</p>
-
-        <p style="text-align: justify; margin-bottom: 25px;">Planning exercise included <b>construction through commissioning</b> of the portion C8 of the plant including handover of systems as per the pre-set handover schedule. Critical portions of the units included the OSS (Substation), FAR (Field Auxiliary Room), the Chemical Storage Building, RO&rsquo;s (Reverse Osmosis Skids), the UFs (Ultra filtration plants), the Bio Treaters and other sections of the ETP. Piping Scope including construction to commissioning of CS and FRP Fire water pipeline of approx. 20km (max dia 60&rdquo;) including all headers, monitors, sprinklers, jockey pump and other accessories.</p>
-
-        <div class="image-row-top">
-            <img
-                src="{{ url_for('static', filename='epcm_02_img1.jpg') }}"
-                alt="Kentech O2 Pearl Project site office showing Rishi Chaddha Project Control Manager and Abdul Matheen Planning Engineer nameplates"
-                class="doc-image img-1"
-                onerror="this.onerror=null;this.src='https://placehold.co/656x492/e6f2f1/005e4d?text=epcm_02_img1.jpg';"
-            >
-            <img
-                src="{{ url_for('static', filename='epcm_02_img2.jpg') }}"
-                alt="Kentech project team on site at Pearl GTL Effluent Treatment Plant in Qatar"
-                class="doc-image img-2"
-                onerror="this.onerror=null;this.src='https://placehold.co/751x499/e6f2f1/005e4d?text=epcm_02_img2.jpg';"
-            >
-        </div>
-
-        <div class="image-row-bottom">
-            <img
-                src="{{ url_for('static', filename='epcm_02_img3.jpg') }}"
-                alt="On-site project team briefing near concrete structures and scaffolding at Pearl GTL C8"
-                class="doc-image img-3"
-                onerror="this.onerror=null;this.src='https://placehold.co/644x483/e6f2f1/005e4d?text=epcm_02_img3.jpg';"
-            >
-            <img
-                src="{{ url_for('static', filename='epcm_02_img4.png') }}"
-                alt="Project controls team office gathering with RFSU Sections and Key Single Line drawings posted on wall"
-                class="doc-image img-4"
-                onerror="this.onerror=null;this.src='https://placehold.co/512x383/e6f2f1/005e4d?text=epcm_02_img4.png';"
-            >
+            <div class="image-row-bottom">
+                <img
+                    src="{{ url_for('static', filename='epcm_02_img3.jpg') }}"
+                    alt="On-site project team briefing near concrete structures and scaffolding at Pearl GTL C8"
+                    class="doc-image img-3"
+                    onerror="this.onerror=null;this.src='https://placehold.co/644x483/e6f2f1/005e4d?text=epcm_02_img3.jpg';"
+                >
+                <img
+                    src="{{ url_for('static', filename='epcm_02_img4.png') }}"
+                    alt="Project controls team office gathering with RFSU Sections and Key Single Line drawings posted on wall"
+                    class="doc-image img-4"
+                    onerror="this.onerror=null;this.src='https://placehold.co/512x383/e6f2f1/005e4d?text=epcm_02_img4.png';"
+                >
+            </div>
         </div>
     </div>
 </div>
-
-</body>
-</html>
+{% endblock %}
