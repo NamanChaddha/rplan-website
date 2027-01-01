@@ -12,9 +12,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
     <style>
+        html, body {
+            overflow-x: clip;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #0d1117; 
+            background-color: #0d1117;
             color: #c9d1d9;
         }
 
@@ -68,7 +72,7 @@
             0%, 100% { transform: translateY(0) scale(1) rotate(2deg); }
             50% { transform: translateY(-20px) scale(1) rotate(-2deg); }
         }
-        
+
         #glossaryOverlay.show {
             display: flex !important;
         }
@@ -79,7 +83,7 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        
+
         /* Dropdown Menu Transition */
         .dropdown-menu {
             transition: opacity 0.3s ease, transform 0.3s ease;
@@ -101,14 +105,28 @@
             transform: translateY(30px);
             transition: opacity 0.6s ease-out, transform 0.6s ease-out;
         }
-        
+
         .fade-in-up.is-visible {
             opacity: 1;
             transform: translateY(0);
         }
 
+        /* Rolling Caption Animation */
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .marquee-text {
+            animation: marquee 20s linear infinite;
+        }
+
+        /* Enhanced Hover Effects */
+        .resource-card:hover {
+            box-shadow: 0 0 25px rgba(20, 184, 166, 0.4);
+        }
+
         /* Modal Background Blur Animation */
-        #projectModal.hidden, #pdfModal.hidden {
+        #projectModal.hidden, #pdfModal.hidden, #workpacksModal.hidden {
             display: none;
         }
 
@@ -129,9 +147,9 @@
         }
 
         /* --- New Educational Balloon Animations & Shape --- */
-       #actual-balloon {
+        #actual-balloon {
             border-radius: 50%;
-            aspect-ratio: 1; 
+            aspect-ratio: 1;
             box-shadow: inset -15px -15px 25px rgba(0,0,0,0.3), inset 10px 10px 20px rgba(255,255,255,0.2), 0 15px 25px rgba(0,0,0,0.4);
         }
 
@@ -165,7 +183,7 @@
         {% block extra_css %}{% endblock %}
     </style>
 </head>
-<body class="bg-[#0d1117] text-gray-300">
+<body class="bg-[#0d1117] text-gray-300 overflow-x-clip">
 
     <div id="spotlight"></div>
 
@@ -182,9 +200,9 @@
                 <p id="modalContent" class="text-gray-200 leading-relaxed text-lg font-medium"></p>
                 <div class="h-px bg-gray-700 w-full"></div>
                 <p id="modalSubContent" class="text-teal-400/80 italic mb-2"></p>
-                
+
                 <div class="pt-3 border-t border-gray-700/60 mt-2">
-                    <a href="{{ url_for('tce' ) }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-teal-400 font-semibold hover:text-teal-300 group transition-colors">
+                    <a href="{{ url_for('tce') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-teal-400 font-semibold hover:text-teal-300 group transition-colors">
                         <span>Click here for details</span>
                         <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
                     </a>
@@ -199,36 +217,34 @@
     </div>
 
     <!-- NAVBAR -->
-    <nav class="bg-[#0d1117]/80 backdrop-blur-sm shadow-lg sticky top-0 z-40 border-b border-gray-700/50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <div class="flex-shrink-0">
-                    <a href="/"></a>
-                </div>
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-2">
-                         <a href="\" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">HOME</a>
+    <nav class="bg-[#0d1117]/80 backdrop-blur-sm shadow-lg sticky top-0 z-40 border-b border-gray-700/50 w-full">
+        <div class="w-full mx-auto px-2 xl:px-4 2xl:px-6">
+            <div class="flex items-center justify-between lg:justify-center h-16">
+                <div class="hidden lg:block">
+                    <div class="flex items-center space-x-0.5 xl:space-x-1 2xl:space-x-2">
+                        <a href="/" class="text-gray-300 hover:text-white px-1.5 xl:px-2.5 2xl:px-3 py-2 rounded-md text-[11px] xl:text-xs 2xl:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200">HOME</a>
+
                         <!-- ABOUT US -->
                         <div class="relative group">
-                            <button class="menu-button text-gray-300 hover:text-white px-3 py-2 whitespace-nowrap rounded-md text-sm font-medium flex items-center transition-colors duration-200">
-                                ABOUT US <i class="fas fa-chevron-down ml-2 text-xs transition-transform group-hover:rotate-180"></i>
+                            <button class="menu-button text-gray-300 hover:text-white px-1.5 xl:px-2.5 2xl:px-3 py-2 whitespace-nowrap rounded-md text-[11px] xl:text-xs 2xl:text-sm font-medium flex items-center transition-colors duration-200">
+                                ABOUT US <i class="fas fa-chevron-down ml-1 2xl:ml-2 text-[10px] 2xl:text-xs transition-transform group-hover:rotate-180"></i>
                             </button>
                             <div class="dropdown-menu hidden absolute z-10 mt-2 w-48 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5">
                                 <div class="py-1">
-                                    <a href="{{ url_for('about') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Brief</a>
+                                    <a href="{{ url_for('about') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Brief</a>
                                     <a href="{{ url_for('statutes') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Statutes</a>
-                                    <a href="{{ url_for('mission') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Mission</a>   
-                                    <a href="{{ url_for('vision') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Vision</a>                                        
+                                    <a href="{{ url_for('mission') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Mission</a>
+                                    <a href="{{ url_for('vision') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Vision</a>
                                     <a href="{{ url_for('media') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Media Links</a>
-                                    <a href="{{ url_for('tribute') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Tribute</a>
+                                    <a href="{{ url_for('tribute') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Tribute</a>
                                 </div>
                             </div>
                         </div>
 
                         <!-- OPERATIONS -->
                         <div class="relative group">
-                            <button class="menu-button text-gray-300 whitespace-nowrap hover:text-white px-3 py-2 rounded-md text-sm font-medium flex items-center transition-colors duration-200">
-                                OPERATIONS <i class="fas fa-chevron-down ml-2 text-xs transition-transform group-hover:rotate-180"></i>
+                            <button class="menu-button text-gray-300 whitespace-nowrap hover:text-white px-1.5 xl:px-2.5 2xl:px-3 py-2 rounded-md text-[11px] xl:text-xs 2xl:text-sm font-medium flex items-center transition-colors duration-200">
+                                OPERATIONS <i class="fas fa-chevron-down ml-1 2xl:ml-2 text-[10px] 2xl:text-xs transition-transform group-hover:rotate-180"></i>
                             </button>
                             <div class="dropdown-menu hidden absolute z-10 mt-2 w-48 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5">
                                 <div class="py-1">
@@ -239,7 +255,7 @@
                                         </a>
                                         <div class="absolute top-0 left-full -mt-1 w-56 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5 hidden group-hover/sub:block">
                                             <div class="py-1">
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_SchedulingRules_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Schedule Rules</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_SchedulingRules_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Schedule Rules</a>
                                             </div>
                                         </div>
                                     </div>
@@ -251,7 +267,7 @@
                                         <div class="absolute top-0 left-full -mt-1 w-48 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5 hidden group-hover/sub:block z-50">
                                             <div class="py-1">
                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlanPCVariances_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Project Control Variances</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_PCAcronyms_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Project Control Acronyms </a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_PCAcronyms_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Project Control Acronyms</a>
                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_PC_Formulae_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Important Formulae</a>
                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_CostControl_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Project Cost Control</a>
                                             </div>
@@ -294,63 +310,63 @@
 
                         <!-- PORTFOLIOS -->
                         <div class="relative group">
-                            <button class="menu-button text-gray-300 whitespace-nowrap hover:text-white px-3 py-2 rounded-md text-sm font-medium flex items-center transition-colors duration-200">
-                                PORTFOLIOS <i class="fas fa-chevron-down ml-2 text-xs transition-transform group-hover:rotate-180"></i>
+                            <button class="menu-button text-gray-300 whitespace-nowrap hover:text-white px-1.5 xl:px-2.5 2xl:px-3 py-2 rounded-md text-[11px] xl:text-xs 2xl:text-sm font-medium flex items-center transition-colors duration-200">
+                                PORTFOLIOS <i class="fas fa-chevron-down ml-1 2xl:ml-2 text-[10px] 2xl:text-xs transition-transform group-hover:rotate-180"></i>
                             </button>
                             <div class="dropdown-menu hidden absolute z-10 mt-2 w-56 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5">
                                 <div class="py-1">
                                     <div class="relative group/sub">
                                         <a href="#" class="flex justify-between items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">
-                                            <span> EPCM</span>
+                                            <span>EPCM</span>
                                             <i class="fas fa-chevron-right text-xs"></i>
                                         </a>
                                         <div class="absolute top-0 left-full -mt-1 w-48 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5 hidden group-hover/sub:block">
                                             <div class="py-1">
-                                                <a href="{{ url_for('EPCM_01') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">EPCM01</a>                                            
+                                                <a href="{{ url_for('EPCM_01') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">EPCM01</a>
                                                 <a href="{{ url_for('EPCM_02') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">EPCM02</a>
-                                                <a href="{{ url_for('EPCM_03') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">EPCM03</a>                                            
-                                                <a href="{{ url_for('EPCM_04') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">EPCM04</a>                                            
-                                                <a href="{{ url_for('EPCM_05') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">EPCM05</a>                                            
+                                                <a href="{{ url_for('EPCM_03') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">EPCM03</a>
+                                                <a href="{{ url_for('EPCM_04') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">EPCM04</a>
+                                                <a href="{{ url_for('EPCM_05') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">EPCM05</a>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="relative group/sub w-full"> 
+                                    <div class="relative group/sub w-full">
                                         <a href="#" class="flex items-center justify-between w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">
-                                            <span> STO/TA</span>
+                                            <span>STO/TA</span>
                                             <i class="fas fa-chevron-right text-xs"></i>
                                         </a>
-                                        <div class="absolute top-0 left-full w-48 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5 hidden group-hover/sub:block z-50">                                                
-                                            <div class="py-1">                                                
-                                                <a href="{{ url_for('stota_01') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 01</a>                                            
-                                                <a href="{{ url_for('stota_02') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 02</a>                                            
-                                                <a href="{{ url_for('stota_03') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 03</a>                                            
-                                                <a href="{{ url_for('stota_04') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 04</a>                                            
-                                                <a href="{{ url_for('stota_05') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 05</a>                                            
-                                                <a href="{{ url_for('stota_06') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 06</a>                                            
-                                                <a href="{{ url_for('stota_07') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 07</a>                                            
-                                                <a href="{{ url_for('stota_08') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 08</a>                                            
-                                                <a href="{{ url_for('stota_09') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 09</a>                                            
-                                                <a href="{{ url_for('stota_10') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 10</a>                                            
-                                                <a href="{{ url_for('stota_11') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 11</a>                                            
-                                                <a href="{{ url_for('stota_12') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 12</a>                                            
+                                        <div class="absolute top-0 left-full w-48 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5 hidden group-hover/sub:block z-50">
+                                            <div class="py-1">
+                                                <a href="{{ url_for('stota_01') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 01</a>
+                                                <a href="{{ url_for('stota_02') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 02</a>
+                                                <a href="{{ url_for('stota_03') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 03</a>
+                                                <a href="{{ url_for('stota_04') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 04</a>
+                                                <a href="{{ url_for('stota_05') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 05</a>
+                                                <a href="{{ url_for('stota_06') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 06</a>
+                                                <a href="{{ url_for('stota_07') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 07</a>
+                                                <a href="{{ url_for('stota_08') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 08</a>
+                                                <a href="{{ url_for('stota_09') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 09</a>
+                                                <a href="{{ url_for('stota_10') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 10</a>
+                                                <a href="{{ url_for('stota_11') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 11</a>
+                                                <a href="{{ url_for('stota_12') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">STO/TA 12</a>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="relative group/sub">
                                         <a href="#" class="flex justify-between items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">
-                                            <span> Manufacturing</span>
+                                            <span>Manufacturing</span>
                                             <i class="fas fa-chevron-right text-xs"></i>
                                         </a>
                                         <div class="absolute top-0 left-full -mt-1 w-48 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5 hidden group-hover/sub:block">
                                             <div class="py-1">
-                                                <a href="{{ url_for('stota_08') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> MANU 01</a>                                            
-                                                <a href="{{ url_for('stota_08') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> MANU 02</a>                                            
+                                                <a href="{{ url_for('manu_01') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">MANU 01</a>
+                                                <a href="{{ url_for('manu_02') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">MANU 02</a>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="relative group/sub">
                                         <a href="#" class="flex justify-between items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">
-                                            <span> PM Consultancy</span>
+                                            <span>PM Consultancy</span>
                                             <i class="fas fa-chevron-right text-xs"></i>
                                         </a>
                                         <div class="absolute top-0 left-full -mt-1 w-48 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5 hidden group-hover/sub:block">
@@ -367,8 +383,8 @@
 
                         <!-- TRAININGS -->
                         <div class="relative group">
-                            <button class="menu-button text-gray-300 whitespace-nowrap hover:text-white px-3 py-2 rounded-md text-sm font-medium flex items-center transition-colors duration-200">
-                                TRAININGS <i class="fas fa-chevron-down ml-2 text-xs transition-transform group-hover:rotate-180"></i>
+                            <button class="menu-button text-gray-300 whitespace-nowrap hover:text-white px-1.5 xl:px-2.5 2xl:px-3 py-2 rounded-md text-[11px] xl:text-xs 2xl:text-sm font-medium flex items-center transition-colors duration-200">
+                                TRAININGS <i class="fas fa-chevron-down ml-1 2xl:ml-2 text-[10px] 2xl:text-xs transition-transform group-hover:rotate-180"></i>
                             </button>
                             <div class="dropdown-menu hidden absolute z-10 mt-2 w-48 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5">
                                 <div class="py-1">
@@ -382,74 +398,76 @@
 
                         <!-- USP (TA PLANNING) -->
                         <div class="relative group">
-                            <button class="menu-button text-gray-300 whitespace-nowrap hover:text-white px-3 py-2 rounded-md text-sm font-medium flex items-center transition-colors duration-200">
-                                USP (TA PLANNING) <i class="fas fa-chevron-down ml-2 text-xs transition-transform group-hover:rotate-180"></i>
+                            <button class="menu-button text-gray-300 whitespace-nowrap hover:text-white px-1.5 xl:px-2.5 2xl:px-3 py-2 rounded-md text-[11px] xl:text-xs 2xl:text-sm font-medium flex items-center transition-colors duration-200">
+                                USP (TA PLANNING) <i class="fas fa-chevron-down ml-1 2xl:ml-2 text-[10px] 2xl:text-xs transition-transform group-hover:rotate-180"></i>
                             </button>
                             <div class="dropdown-menu hidden absolute z-10 mt-2 w-56 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5">
                                 <div class="py-1">
-                                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_InternationalCodes_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> International Codes</a>
+                                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_InternationalCodes_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">International Codes</a>
                                     <div class="relative group/sub">
-                                        <a href="#" class="flex justify-between items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"><span>  Static Equipment</span><i class="fas fa-chevron-right text-xs"></i></a>
+                                        <a href="#" class="flex justify-between items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"><span>Static Equipment</span><i class="fas fa-chevron-right text-xs"></i></a>
                                         <div class="absolute top-0 left-full -mt-1 w-56 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5 hidden group-hover/sub:block">
                                             <div class="py-1">
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_Static_Column_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Columns</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_Static_Heatera_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Heaters</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_Static_Exchangers_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Exchangers</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_Static_Column_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Columns</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_Static_Heaters_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Heaters</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_Static_Exchangers_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Exchangers</a>
                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_Static_Reactors_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Reactors</a>
                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_Static_Vessles_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Vessels / Filters / Drums</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan-afc-r0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">AirFin Coolers</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_Static_AFC_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">AirFin Coolers</a>
                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan-structural-r0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Structural</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan-stacks-r0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Turbines</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan-_____-r0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Pits & Drains</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan-stacks-r0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Stacks</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan-_____-r0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Pits &amp; Drains</a>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="relative group/sub">
-                                        <a href="#" class="flex justify-between items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"><span>  Rotating Equipment</span><i class="fas fa-chevron-right text-xs"></i></a>
+                                        <a href="#" class="flex justify-between items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"><span>Rotating Equipment</span><i class="fas fa-chevron-right text-xs"></i></a>
                                         <div class="absolute top-0 left-full -mt-1 w-56 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5 hidden group-hover/sub:block">
                                             <div class="py-1">
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan-compressors-r0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Compressors</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan-Pumps-r0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Pumps</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan-Turbines-r0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Stacks</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan-fans-r0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Fans & Motors</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_ROT_Compressors_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Compressors</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_ROT_Pumps_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Pumps</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_ROT_Turbines_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Turbines</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_Rotating_Fans_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Fans &amp; Motors</a>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="relative group/sub">
-                                        <a href="#" class="flex justify-between items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"><span>  Controls</span><i class="fas fa-chevron-right text-xs"></i></a>
+                                        <a href="#" class="flex justify-between items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"><span>Controls</span><i class="fas fa-chevron-right text-xs"></i></a>
                                         <div class="absolute top-0 left-full -mt-1 w-56 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5 hidden group-hover/sub:block">
                                             <div class="py-1">
                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Field Side</a>
                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Panel Side</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Intermediate</a>
                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='automation.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Automation</a>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="relative group/sub">
-                                        <a href="#" class="flex justify-between items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"><span>  Valves</span><i class="fas fa-chevron-right text-xs"></i></a>
+                                        <a href="#" class="flex justify-between items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"><span>Valves</span><i class="fas fa-chevron-right text-xs"></i></a>
                                         <div class="absolute top-0 left-full -mt-1 w-56 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5 hidden group-hover/sub:block">
                                             <div class="py-1">
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan-Control-vlv.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Control</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan-Butterfly-vlv.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Butterfly</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan-globe-vlv.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Globe</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan-Ballvalve.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Ball</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan-check-vlv.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Check</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Actuators</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_ControlValves_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Control</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_ButterflyValves_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Butterfly</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_GateValves_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Gate</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_GlobeValves_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Globe</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_BallValves_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Ball</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_CheckVlv_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Check</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_PSV_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">PSV</a>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="relative group/sub">
-                                        <a href="#" class="flex justify-between items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"><span> Specialist Services</span><i class="fas fa-chevron-right text-xs"></i></a>
+                                        <a href="#" class="flex justify-between items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"><span>Specialist Services</span><i class="fas fa-chevron-right text-xs"></i></a>
                                         <div class="absolute top-0 left-full -mt-1 w-56 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5 hidden group-hover/sub:block">
                                             <div class="py-1">
-                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Scaffolding</a>
-                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Insulation</a>
-                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Painting</a>
-                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Hydrojetting</a>
-                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Catalyst Handling</a>
-                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Refractory</a>
-                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Insitu Machining</a>
-                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Rope Access</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Scaffolding</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Insulation</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Painting</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Hydrojetting</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Catalyst Handling</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Refractory</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Insitu Machining</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Rope Access</a>
                                             </div>
                                         </div>
                                     </div>
@@ -457,50 +475,50 @@
                                         <a href="#" class="flex justify-between items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"><span>Critical Equipment</span><i class="fas fa-chevron-right text-xs"></i></a>
                                         <div class="absolute top-0 left-full -mt-1 w-56 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5 hidden group-hover/sub:block">
                                             <div class="py-1">
-                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Flare Tips</a>
-                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Boilers</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Flare Tips</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_CREQ_Boiler_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Boilers</a>
                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Piping</a>
-                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Regen/Reactors</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                     <div class="relative group/sub">
-                                        <a href="#" class="flex justify-between items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"><span>  Electrical</span><i class="fas fa-chevron-right text-xs"></i></a>
-                                        <div class="absolute top-0 left-full -mt-1 w-56 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5 hidden group-hover/sub:block">
-                                            <div class="py-1">
-                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Transformers</a>
-                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Switchgear</a>
-                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Cabling</a>
-                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> DBs</a>
-                                                 <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">VFDs</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Switches</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Motors</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Supports</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_RERX_Sample_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Regen/Reactors</a>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="relative group/sub">
-                                        <a href="#" class="flex justify-between items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"><span>  Instrumentation</span><i class="fas fa-chevron-right text-xs"></i></a>
+                                        <a href="#" class="flex justify-between items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"><span>Electrical</span><i class="fas fa-chevron-right text-xs"></i></a>
                                         <div class="absolute top-0 left-full -mt-1 w-56 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5 hidden group-hover/sub:block">
                                             <div class="py-1">
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> IBs</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Supports</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Cabling</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Testing</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Transformers</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Switchgear</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Cabling</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">DBs</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">VFDs</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Switches</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Motors</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Supports</a>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="relative group/sub">
-                                        <a href="#" class="flex justify-between items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"><span>  Plant Demographics</span><i class="fas fa-chevron-right text-xs"></i></a>
+                                        <a href="#" class="flex justify-between items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"><span>Instrumentation</span><i class="fas fa-chevron-right text-xs"></i></a>
                                         <div class="absolute top-0 left-full -mt-1 w-56 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5 hidden group-hover/sub:block">
                                             <div class="py-1">
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Systems Bifurcation</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Battery Limits</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='pandidsymbols.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> P&ID Symbols</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='units.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">  Units & Areas</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Nomenclatures</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Colour Codes</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Thermodynamics</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">IBs</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Supports</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Cabling</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Testing</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="relative group/sub">
+                                        <a href="#" class="flex justify-between items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"><span>Plant Demographics</span><i class="fas fa-chevron-right text-xs"></i></a>
+                                        <div class="absolute top-0 left-full -mt-1 w-56 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5 hidden group-hover/sub:block">
+                                            <div class="py-1">
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Systems Bifurcation</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Battery Limits</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='pandidsymbols.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">P&amp;ID Symbols</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='units.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Units &amp; Areas</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Nomenclatures</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Colour Codes</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='temp1.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Thermodynamics</a>
                                             </div>
                                         </div>
                                     </div>
@@ -510,8 +528,8 @@
 
                         <!-- PLANNING TOOLS -->
                         <div class="relative group">
-                            <button class="menu-button text-gray-300 whitespace-nowrap hover:text-white px-3 py-2 rounded-md text-sm font-medium flex items-center transition-colors duration-200">
-                                PLANNING TOOLS <i class="fas fa-chevron-down ml-2 text-xs transition-transform group-hover:rotate-180"></i>
+                            <button class="menu-button text-gray-300 whitespace-nowrap hover:text-white px-1.5 xl:px-2.5 2xl:px-3 py-2 rounded-md text-[11px] xl:text-xs 2xl:text-sm font-medium flex items-center transition-colors duration-200">
+                                PLANNING TOOLS <i class="fas fa-chevron-down ml-1 2xl:ml-2 text-[10px] 2xl:text-xs transition-transform group-hover:rotate-180"></i>
                             </button>
                             <div class="dropdown-menu hidden absolute z-10 mt-2 w-48 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5">
                                 <div class="py-1">
@@ -522,11 +540,11 @@
                                         </a>
                                         <div class="absolute top-0 left-full -mt-1 w-56 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5 hidden group-hover/sub:block">
                                             <div class="py-1">
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='P6_Shortcuts_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Short cut keys</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_P6ICons_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> icons</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_P6Interface_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> P6 Interface</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_ScheduleQualityCheck_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Schedule quality check</a>
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_P6CustomReports_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> P6 Customized Reports</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='P6_Shortcuts_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Short cut keys</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_P6ICons_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">icons</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_P6Interface_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">P6 Interface</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_ScheduleQualityCheck_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Schedule quality check</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_P6CustomReports_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">P6 Customized Reports</a>
                                             </div>
                                         </div>
                                     </div>
@@ -548,7 +566,7 @@
                                         </a>
                                         <div class="absolute top-0 left-full -mt-1 w-56 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5 hidden group-hover/sub:block">
                                             <div class="py-1">
-                                                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_MSProject_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">MSP Overview</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_MSProject_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">MSP Overview</a>
                                             </div>
                                         </div>
                                     </div>
@@ -559,10 +577,10 @@
                                         </a>
                                         <div class="absolute top-0 left-full -mt-1 w-56 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5 hidden group-hover/sub:block">
                                             <div class="py-1">
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_PBI_Reports_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Overview</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rPlan_PBI_Reports_R0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Overview</a>
                                             </div>
                                         </div>
-                                    </div>                          
+                                    </div>
                                     <div class="relative group/sub">
                                         <a href="javascript:void(0)" class="flex justify-between items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">
                                             <span>Advanced Analytics</span>
@@ -570,7 +588,7 @@
                                         </a>
                                         <div class="absolute top-0 left-full -mt-1 w-56 rounded-md shadow-lg bg-gray-800 ring-1 ring-black ring-opacity-5 hidden group-hover/sub:block">
                                             <div class="py-1">
-                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan_advanced_analytics_r0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200"> Overview</a>
+                                                <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan_advanced_analytics_r0.pdf') }}')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">Overview</a>
                                             </div>
                                         </div>
                                     </div>
@@ -607,13 +625,14 @@
                                 </div>
                             </div>
                         </div>
-                        <a href="{{ url_for('certifications') }}" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">CREDENTIALS</a>
-                        <a href="{{ url_for('client') }}" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">CLIENTS</a>
 
+                        <a href="javascript:void(0)" onclick="openWorkpacks()" class="text-gray-300 hover:text-white px-1.5 xl:px-2.5 2xl:px-3 py-2 rounded-md text-[11px] xl:text-xs 2xl:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200">STO/TA WORKPACKS</a>
+                        <a href="{{ url_for('certifications') }}" class="text-gray-300 hover:text-white px-1.5 xl:px-2.5 2xl:px-3 py-2 rounded-md text-[11px] xl:text-xs 2xl:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200">CREDENTIALS</a>
+                        <a href="{{ url_for('client') }}" class="text-gray-300 hover:text-white px-1.5 xl:px-2.5 2xl:px-3 py-2 rounded-md text-[11px] xl:text-xs 2xl:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200">CLIENTS</a>
                     </div>
                 </div>
-                
-                <div class="md:hidden flex items-center">
+
+                <div class="lg:hidden flex items-center ml-auto">
                     <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
                         <span class="sr-only">Open main menu</span>
                         <i id="mobile-menu-icon" class="fas fa-bars h-6 w-6"></i>
@@ -621,11 +640,11 @@
                 </div>
             </div>
         </div>
-        <div class="md:hidden hidden" id="mobile-menu">
+        <div class="lg:hidden hidden" id="mobile-menu">
             <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3"></div>
         </div>
     </nav>
-    
+
     <!-- BLOCK CONTENT FOR INHERITANCE -->
     <main class="min-h-screen">
         {% block content %}{% endblock %}
@@ -634,7 +653,7 @@
     <footer class="bg-[#0d1117] border-t border-gray-700/50">
         <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
             <div class="mt-8 border-t border-gray-700/50 pt-8 text-center">
-                 <p class="text-base text-gray-400">&copy; 2026 rplan. All Rights Reserved.</p>
+                <p class="text-base text-gray-400">&copy; 2026 rplan. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
@@ -659,15 +678,15 @@
                             modalContent.textContent = responseObject.data.main;
                             modalSubContent.textContent = responseObject.data.sub;
                             projectModal.classList.remove('hidden');
-                            document.body.style.overflow = 'hidden'; 
+                            document.body.style.overflow = 'hidden';
                         }
                     })
                     .catch(err => console.error('Error interfacing Python backend server endpoint:', err));
             }
 
             function hideModal() {
-                projectModal.classList.add('hidden');
-                document.body.style.overflow = 'auto'; 
+                if (projectModal) projectModal.classList.add('hidden');
+                syncBodyScroll();
             }
 
             document.querySelectorAll('.project-link').forEach(link => {
@@ -681,35 +700,39 @@
             });
 
             [closeModal, closeModalBtn].forEach(btn => {
-                if(btn) btn.addEventListener('click', hideModal);
+                if (btn) btn.addEventListener('click', hideModal);
             });
 
-            projectModal.addEventListener('click', (e) => {
-                if (e.target === projectModal) hideModal();
-            });
+            if (projectModal) {
+                projectModal.addEventListener('click', (e) => {
+                    if (e.target === projectModal) hideModal();
+                });
+            }
 
             // --- Mouse Spotlight Tracker Script Logic ---
             const spotlight = document.getElementById('spotlight');
-            window.addEventListener('mousemove', (e) => {
-                spotlight.style.left = e.clientX + 'px';
-                spotlight.style.top = e.clientY + 'px';
-            });
-            document.body.addEventListener('mouseleave', () => {
-                spotlight.style.width = '0px';
-                spotlight.style.height = '0px';
-            });
-            document.body.addEventListener('mouseenter', () => {
-                spotlight.style.width = '400px';
-                spotlight.style.height = '400px';
-            });
+            if (spotlight) {
+                window.addEventListener('mousemove', (e) => {
+                    spotlight.style.left = e.clientX + 'px';
+                    spotlight.style.top = e.clientY + 'px';
+                });
+                document.body.addEventListener('mouseleave', () => {
+                    spotlight.style.width = '0px';
+                    spotlight.style.height = '0px';
+                });
+                document.body.addEventListener('mouseenter', () => {
+                    spotlight.style.width = '400px';
+                    spotlight.style.height = '400px';
+                });
+            }
 
             // --- Mobile Navigation Header Component Collapse Handlers ---
             const mobileMenuButton = document.getElementById('mobile-menu-button');
             const mobileMenu = document.getElementById('mobile-menu');
-            const desktopMenuContainer = document.querySelector('.hidden.md\\:block .flex.items-baseline');
-            const mobileMenuContainer = mobileMenu.querySelector('.space-y-1');
+            const desktopMenuContainer = document.querySelector('.hidden.lg\\:block .flex.items-center');
+            const mobileMenuContainer = mobileMenu ? mobileMenu.querySelector('.space-y-1') : null;
             const mobileMenuIcon = document.getElementById('mobile-menu-icon');
-            if (mobileMenuButton && desktopMenuContainer && mobileMenuContainer) {
+            if (mobileMenuButton && desktopMenuContainer && mobileMenuContainer && mobileMenuIcon) {
                 mobileMenuContainer.innerHTML = desktopMenuContainer.innerHTML;
                 mobileMenuButton.addEventListener('click', () => {
                     mobileMenu.classList.toggle('hidden');
@@ -740,7 +763,7 @@
                 });
             }, { threshold: 0.1 });
             document.querySelectorAll('.fade-in-up').forEach(card => observer.observe(card));
-            
+
             // --- Title Matrix Cyclic Text Alternator Animation Rules ---
             const headingContainer = document.getElementById('heading-container');
             const animatedHeadingEl = document.getElementById('animated-heading-container');
@@ -784,7 +807,7 @@
                     const whatsappNumber = '919820847451';
                     const whatsappBody = `New Contact Form Submission:\n\n*Subject:* ${subject}\n*Name:* ${firstName} ${lastName}\n*Email:* ${email}\n\n*Message:*\n${message}`;
                     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappBody)}`;
-                    
+
                     const emailAddress = 'rishichaddha@gmail.com';
                     const emailBody = `You have a new message from your website contact form:\n\nName: ${firstName} ${lastName}\nEmail: ${email}\n\nMessage:\n${message}`;
                     const mailtoUrl = `mailto:${emailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
@@ -794,45 +817,74 @@
                     contactForm.reset();
                 });
             }
-            
+
             // ---------- Glossary Popup ----------
-            const glossaryBtn = document.getElementById("glossaryBtn");
-            const glossaryOverlay = document.getElementById("glossaryOverlay");
-            const closeGlossary = document.getElementById("closeGlossary");
+            const glossaryBtn = document.getElementById('glossaryBtn');
+            const glossaryOverlay = document.getElementById('glossaryOverlay');
+            const closeGlossary = document.getElementById('closeGlossary');
 
             if (glossaryBtn && glossaryOverlay && closeGlossary) {
-                glossaryBtn.addEventListener("click", function (e) {
+                glossaryBtn.addEventListener('click', function (e) {
                     e.preventDefault();
                     e.stopPropagation();
-
-                    document.querySelectorAll(".dropdown-menu").forEach(menu => {
-                        menu.classList.add("hidden");
-                    });
-
-                    glossaryOverlay.classList.add("show");
-                    document.body.style.overflow = "hidden";
+                    document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.add('hidden'));
+                    glossaryOverlay.classList.add('show');
+                    document.body.style.overflow = 'hidden';
                 });
 
-                closeGlossary.addEventListener("click", function () {
-                    glossaryOverlay.classList.remove("show");
-                    document.body.style.overflow = "auto";
+                closeGlossary.addEventListener('click', function () {
+                    glossaryOverlay.classList.remove('show');
+                    syncBodyScroll();
                 });
 
-                glossaryOverlay.addEventListener("click", function (e) {
+                glossaryOverlay.addEventListener('click', function (e) {
                     if (e.target === glossaryOverlay) {
-                        glossaryOverlay.classList.remove("show");
-                        document.body.style.overflow = "auto";
-                    }
-                });
-
-                document.addEventListener("keydown", function (e) {
-                    if (e.key === "Escape" && glossaryOverlay.classList.contains("show")) {
-                        glossaryOverlay.classList.remove("show");
-                        document.body.style.overflow = "auto";
+                        glossaryOverlay.classList.remove('show');
+                        syncBodyScroll();
                     }
                 });
             }
+
+            // --- Modal Backdrop Click Handlers ---
+            const pdfModalEl = document.getElementById('pdfModal');
+            if (pdfModalEl) {
+                pdfModalEl.addEventListener('click', function (e) {
+                    if (e.target === this) closePDF();
+                });
+            }
+
+            const workpacksModalEl = document.getElementById('workpacksModal');
+            if (workpacksModalEl) {
+                workpacksModalEl.addEventListener('click', function (e) {
+                    if (e.target === workpacksModalEl) closeWorkpacks();
+                });
+            }
+
+            // --- Unified Escape Key Handler (topmost modal closes first) ---
+            document.addEventListener('keydown', function (e) {
+                if (e.key !== 'Escape') return;
+                const pdfModal = document.getElementById('pdfModal');
+                const workpacksModal = document.getElementById('workpacksModal');
+                if (pdfModal && !pdfModal.classList.contains('hidden')) {
+                    closePDF();
+                } else if (workpacksModal && !workpacksModal.classList.contains('hidden')) {
+                    closeWorkpacks();
+                } else if (glossaryOverlay && glossaryOverlay.classList.contains('show')) {
+                    glossaryOverlay.classList.remove('show');
+                    syncBodyScroll();
+                } else if (projectModal && !projectModal.classList.contains('hidden')) {
+                    hideModal();
+                }
+            });
         });
+
+        function syncBodyScroll() {
+            const pdfOpen = document.getElementById('pdfModal') && !document.getElementById('pdfModal').classList.contains('hidden');
+            const workpacksOpen = document.getElementById('workpacksModal') && !document.getElementById('workpacksModal').classList.contains('hidden');
+            const projectOpen = document.getElementById('projectModal') && !document.getElementById('projectModal').classList.contains('hidden');
+            const glossaryOpen = document.getElementById('glossaryOverlay') && document.getElementById('glossaryOverlay').classList.contains('show');
+            document.body.style.overflow = (pdfOpen || workpacksOpen || projectOpen || glossaryOpen) ? 'hidden' : 'auto';
+        }
 
         // --- Secure PDF.js Rendering Logic ---
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -840,25 +892,25 @@
         let currentPDF = null;
 
         window.openPDF = function(file) {
-            const modal = document.getElementById("pdfModal");
-            const container = document.getElementById("pdfContainer");
-            
+            const modal = document.getElementById('pdfModal');
+            const container = document.getElementById('pdfContainer');
+
             container.innerHTML = '<div class="text-teal-400 font-bold mt-10 animate-pulse">Loading Document securely...</div>';
-            modal.classList.remove("hidden");
-            document.body.style.overflow = "hidden";
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
 
             const loadingTask = pdfjsLib.getDocument(file);
             loadingTask.promise.then(function(pdf) {
                 currentPDF = pdf;
-                container.innerHTML = ''; 
-                
+                container.innerHTML = '';
+
                 for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
                     pdf.getPage(pageNum).then(function(page) {
-                        const scale = 1.5; 
-                        const viewport = page.getViewport({scale: scale});
+                        const scale = 1.5;
+                        const viewport = page.getViewport({ scale: scale });
 
                         const canvas = document.createElement('canvas');
-                        canvas.className = 'shadow-xl max-w-full h-auto bg-white pointer-events-none rounded'; 
+                        canvas.className = 'shadow-xl max-w-full h-auto bg-white pointer-events-none rounded';
                         const context = canvas.getContext('2d');
                         canvas.height = viewport.height;
                         canvas.width = viewport.width;
@@ -876,36 +928,38 @@
                 container.innerHTML = '<div class="text-red-500 font-bold mt-10">Page yet to be resourced.Inconvenience regretted.</div>';
                 console.error('Error loading PDF:', error);
             });
-        }
+        };
 
         window.closePDF = function() {
-            document.getElementById("pdfModal").classList.add("hidden");
-            document.getElementById("pdfContainer").innerHTML = ''; 
-            document.body.style.overflow = "auto";
-            
-            if(currentPDF) {
+            const modal = document.getElementById('pdfModal');
+            const container = document.getElementById('pdfContainer');
+            if (modal) modal.classList.add('hidden');
+            if (container) container.innerHTML = '';
+            syncBodyScroll();
+
+            if (currentPDF) {
                 currentPDF.destroy();
                 currentPDF = null;
             }
-        }
+        };
 
-        const pdfModalEl = document.getElementById("pdfModal");
-        if (pdfModalEl) {
-            pdfModalEl.addEventListener("click", function (e) {
-                if (e.target === this) {
-                    closePDF();
-                }
-            });
-        }
-
-        document.addEventListener("keydown", function (e) {
-            if (e.key === "Escape") {
-                const pdfModal = document.getElementById("pdfModal");
-                if (pdfModal && !pdfModal.classList.contains("hidden")) {
-                    closePDF();
-                }
+        // --- STO/TA Workpacks Modal Logic ---
+        window.openWorkpacks = function() {
+            document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.add('hidden'));
+            const modal = document.getElementById('workpacksModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
             }
-        });
+        };
+
+        window.closeWorkpacks = function() {
+            const modal = document.getElementById('workpacksModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                syncBodyScroll();
+            }
+        };
     </script>
 
     <!-- Secure PDF Viewer Modal -->
@@ -935,6 +989,105 @@
         </div>
     </div>
 
+    <!-- STO/TA Workpacks Modal -->
+    <div id="workpacksModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden z-[9998] flex items-center justify-center p-4">
+        <div class="relative w-full max-w-5xl max-h-[90vh] bg-[#0d1117] border border-gray-700 rounded-xl overflow-hidden shadow-2xl flex flex-col">
+            <!-- Header Bar -->
+            <div class="flex justify-between items-center px-6 py-4 bg-gray-800 border-b border-gray-700">
+                <h3 class="text-teal-400 font-bold text-lg tracking-wider uppercase">STO / TA Workpacks</h3>
+                <button onclick="closeWorkpacks()" class="w-8 h-8 rounded-full bg-red-600 hover:bg-red-700 text-white flex justify-center items-center text-xl transition-colors">
+                    &times;
+                </button>
+            </div>
+
+            <!-- Scrollable Grid Content -->
+            <div class="p-6 overflow-y-auto">
+                <!-- Top Rows (4 Columns) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                    <!-- Row 1 -->
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='random_r0.pdf') }}')" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                        <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">FLOWCHART</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan_sampleIndex_r0.pdf') }}')" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                        <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">INDEX</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan_sampleEIS_r0.pdf') }}')" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                        <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">EIS</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan_sampleGA_r0.pdf') }}')" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                        <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">GA</span>
+                    </a>
+
+                    <!-- Row 2 -->
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan_samplePlotPlan_r0.pdf') }}')" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                        <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">PLOT PLAN</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan_samplePID_r0.pdf') }}')" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                        <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">P&amp;ID</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan_sampleSOW_r0.pdf') }}')" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                        <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">SOW</span>
+                    </a>
+
+                    <!-- Row 3 -->
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan_sampleMS_r0.pdf') }}')" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                        <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">METHOD STATEMENT</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan_sampleScaf_r0.pdf') }}')" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                        <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">SCAFFOLDING</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan_sampleInsul_r0.pdf') }}')" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                        <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">INSULATION</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan_sampleMatl_r0.pdf') }}')" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                        <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">MATERIALS</span>
+                    </a>
+
+                    <!-- Row 4 -->
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan_sampleSchedule-r0.pdf') }}')" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                        <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">SCHEDULE</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan_sampleITP_r0.pdf') }}')" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                        <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">ITP</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan_sampleFTR_r0.pdf') }}')" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                        <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">FLANGE MANAGEMENT</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan_sampleResources_r0.pdf') }}')" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                        <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">MANPOWER</span>
+                    </a>
+
+                    <!-- Row 5 -->
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='wp_equipment.pdf') }}')" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                        <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">EQUIPMENT</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan_sampleRigPlan_r0.pdf') }}')" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                        <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">RIGGING PLAN</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan_sampleTRA_r0.pdf') }}')" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                        <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">TRA/TSA</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='wp_blind_list.pdf') }}')" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                        <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">BLIND LIST</span>
+                    </a>
+                </div>
+
+                <!-- Bottom Row (3 Columns) -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='wp_risk_management.pdf') }}')" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                        <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">RISK MANAGEMENT</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='wp_critical_path.pdf') }}')" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                        <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">CRITICAL PATH</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openPDF('{{ url_for('static', filename='rplan_sampleBoxup_r0.pdf') }}')" class="bg-gray-800/60 border border-gray-700 hover:border-teal-500/70 hover:shadow-[0_0_18px_rgba(20,184,166,0.22)] hover:-translate-y-0.5 transition-all duration-200 rounded-lg p-5 min-h-[82px] flex items-center justify-center text-center group">
+                        <span class="text-sm font-bold tracking-wider uppercase text-gray-200 group-hover:text-teal-400">BOXUP</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Central Floating Educational Balloon with Black Overlay -->
     <div id="balloon-container" class="fixed inset-0 z-[9999] pointer-events-auto flex items-center justify-center bg-black transition-opacity duration-500 opacity-100">
         <div id="balloon-wrapper" class="relative flex items-center justify-center opacity-0">
@@ -960,12 +1113,12 @@
                 const container = document.getElementById("balloon-container");
                 const wrapper = document.getElementById("balloon-wrapper");
                 const balloon = document.getElementById("actual-balloon");
-                
+
                 if (container && wrapper && balloon) {
                     setTimeout(() => {
                         wrapper.classList.remove("opacity-0");
                         wrapper.classList.add("animate-float-up");
-                        
+
                         setTimeout(() => {
                             balloon.classList.add("animate-wobble-infinite");
                         }, 1500);
@@ -973,23 +1126,23 @@
                         setTimeout(() => {
                             balloon.classList.remove("animate-wobble-infinite");
                             balloon.classList.add("animate-balloon-explode");
-                            
+
                             container.classList.remove("opacity-100");
                             container.classList.add("opacity-0");
-                            
+
                             setTimeout(() => {
                                 container.classList.add("hidden");
-                                container.remove(); 
-                            }, 500); 
-                        }, 6500); 
-                    }, 500); 
+                                container.remove();
+                            }, 500);
+                        }, 6500);
+                    }, 500);
                 }
 
                 sessionStorage.setItem("hasSeenEduBalloon", "true");
             }
         });
     </script>
-    
+
     {% block extra_scripts %}{% endblock %}
 </body>
 </html>
