@@ -3,294 +3,418 @@
 {% block title %}Statutory Information | rPlan{% endblock %}
 
 {% block extra_css %}
-<!-- Bootstrap CDN specific to this page -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-
-<style>
-    * {
-        margin: 0;
-        padding: 0;
+    .statutes-page,
+    .statutes-page *,
+    .statutes-page *::before,
+    .statutes-page *::after {
         box-sizing: border-box;
     }
 
-    body {
-        font-family: "Segoe UI", Arial, sans-serif;
-        background: #061412;
-        color: #ffffff;
+    .statutes-page {
+        background-color: #0d1117;
+        color: #c9d1d9;
+        font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+        padding: 4.5rem 1.5rem 5rem;
     }
 
-    /* ================================
-       SECTION
-    ================================= */
-    .statutory {
-        min-height: 100vh;
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        padding: 80px 8%;
-        background:
-            radial-gradient(circle at 90% 10%, rgba(0, 180, 155, 0.12), transparent 35%),
-            radial-gradient(circle at 5% 90%, rgba(0, 120, 105, 0.10), transparent 30%),
-            #061412;
-    }
-
-    /* subtle grid */
-    .statutory::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background-image:
-            linear-gradient(rgba(80, 220, 195, 0.025) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(80, 220, 195, 0.025) 1px, transparent 1px);
-        background-size: 70px 70px;
-        pointer-events: none;
-    }
-
-    .container {
+    .statutes-page .statutes-sheet {
         width: 100%;
-        max-width: 1200px;
-        margin: auto;
-        position: relative;
-        z-index: 2;
+        max-width: 1020px;
+        margin: 0 auto;
     }
 
     /* ================================
        HEADER
     ================================= */
-    .header {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        padding-bottom: 45px;
-        border-bottom: 1px solid rgba(150, 220, 210, 0.12);
+    .statutes-page .statutes-header {
+        padding-bottom: 2.5rem;
+        border-bottom: 1px solid #30363d;
     }
 
-    .label {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        color: #43d5bc;
-        font-size: 12px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 3px;
-        margin-bottom: 18px;
-    }
-
-    .label::before {
-        content: "";
-        width: 35px;
-        height: 2px;
-        background: #29bda5;
-    }
-
-    h1 {
-    font-size: clamp(3.5rem, 7vw, 6rem);
-    line-height: 0.95;
-    font-weight: 600;
-    letter-spacing: -0.02em; 
-    color: #f2f8f6;
-}
-    h1 span {
-        color: #35cdb5;
-    }
-
-    .header-text {
-        max-width: 350px;
-        color: #829b96;
-        font-size: 14px;
-        line-height: 1.8;
-        text-align: right;
-    }
-
-    /* ================================
-       INFORMATION
-    ================================= */
-    .information {
-        margin-top: 55px;
-    }
-
-    .row {
-        display: grid;
-        grid-template-columns: 220px 1fr;
-        padding: 30px 0;
-        border-bottom: 1px solid rgba(150, 220, 210, 0.10);
-        transition: 0.3s ease;
-    }
-
-    .row:hover {
-        padding-left: 15px;
-        border-bottom-color: rgba(60, 210, 185, 0.35);
-    }
-
-    /* label */
-    .row-label {
-        display: flex;
-        align-items: center;
-        gap: 15px;
-        color: #42cdb6;
-        font-size: 13px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 1.5px;
-    }
-
-    .icon {
-        width: 38px;
-        height: 38px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 50%;
-        border: 1px solid rgba(70, 215, 190, 0.25);
-        color: #4ddfc7;
-        font-size: 15px;
-        background: rgba(40, 190, 165, 0.06);
-    }
-
-    /* value */
-    .row-value {
-        display: flex;
-        align-items: center;
-        color: #d2dfdc;
-        font-size: 17px;
-        line-height: 1.7;
-    }
-
-    .gst {
-        color: #4de0c6;
-        letter-spacing: 2px;
+    .statutes-page .statutes-kicker {
+        font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+        font-size: 0.72rem;
         font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: #5fb8aa;
+        margin-bottom: 0.9rem;
+    }
+
+    .statutes-page .statutes-header h1 {
+        font-family: 'Source Serif 4', Georgia, serif;
+        font-size: clamp(2.6rem, 5vw, 4rem);
+        line-height: 1.05;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        color: #f0f6fc;
+        margin: 0;
+    }
+
+    .statutes-page .statutes-header h1 span {
+        color: #2ea99b;
     }
 
     /* ================================
-       FOOTER
+       INFORMATION LEDGER
     ================================= */
-    .footer {
-        margin-top: 45px;
+    .statutes-page .statutes-list {
+        margin-top: 0;
+    }
+
+    .statutes-page .statutes-row {
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 2.5rem;
+        padding: 2.15rem 0;
+        border-bottom: 1px solid #21262d;
+        align-items: start;
+        transition: border-color 0.2s ease;
+    }
+
+    .statutes-page .statutes-row:hover {
+        border-bottom-color: #30363d;
+    }
+
+    .statutes-page .statutes-row-label {
         display: flex;
-        justify-content: space-between;
         align-items: center;
+        gap: 0.7rem;
+        font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+        font-size: 0.76rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #8b949e;
+        padding-top: 0.25rem;
     }
 
-    .footer-brand {
-        color: #486560;
-        font-size: 13px;
-        letter-spacing: 1px;
+    .statutes-page .statutes-row-label i {
+        width: 1rem;
+        text-align: center;
+        color: #5fb8aa;
+        font-size: 0.82rem;
     }
 
-    .footer-accent {
-        width: 100px;
-        height: 2px;
-        background: linear-gradient(90deg, #087e70, #4de0c6);
+    .statutes-page .statutes-row-value {
+        color: #e6edf3;
+        font-size: 0.98rem;
+        line-height: 1.75;
+    }
+
+    /* Address sub-heading */
+    .statutes-page .address-heading {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #8b949e;
+        margin-bottom: 0.45rem;
+    }
+
+    /* Contact lines */
+    .statutes-page .contact-grid {
+        display: grid;
+        grid-template-columns: 76px minmax(0, 1fr);
+        row-gap: 0.55rem;
+        column-gap: 1rem;
+        align-items: baseline;
+    }
+
+    .statutes-page .contact-key {
+        font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #7d8590;
+    }
+
+    .statutes-page .contact-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .statutes-page .statutes-link {
+        color: #e6edf3;
+        text-decoration: none;
+        font-variant-numeric: tabular-nums;
+        border-bottom: 1px solid transparent;
+        transition: color 0.15s ease, border-color 0.15s ease;
+        width: fit-content;
+        word-break: break-word;
+    }
+
+    .statutes-page .statutes-link:hover {
+        color: #5eead4;
+        border-bottom-color: rgba(94, 234, 212, 0.45);
+    }
+
+    .statutes-page .statutes-link i {
+        font-size: 0.7rem;
+        margin-left: 0.4rem;
+        color: #6e7681;
+    }
+
+    /* GSTIN pill + copy control */
+    .statutes-page .gst-box {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.9rem;
+        padding: 0.7rem 1rem 0.7rem 1.15rem;
+        background-color: #121820;
+        border: 1px solid #30363d;
+        border-left: 2px solid #2ea99b;
+        border-radius: 4px;
+        max-width: 100%;
+    }
+
+    .statutes-page .gst-code {
+        font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+        font-size: 1.02rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        color: #f0f6fc;
+        font-variant-numeric: tabular-nums;
+        word-break: break-all;
+    }
+
+    .statutes-page .copy-btn {
+        background: transparent;
+        border: 1px solid #30363d;
+        color: #8b949e;
+        font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 0.3rem 0.6rem;
+        border-radius: 3px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .statutes-page .copy-btn:hover {
+        color: #f0f6fc;
+        border-color: #5fb8aa;
+        background-color: rgba(46, 169, 155, 0.1);
+    }
+
+    .statutes-page .copy-btn.copied {
+        color: #5eead4;
+        border-color: #2ea99b;
+    }
+
+    /* Disclaimer notice */
+    .statutes-page .statutes-row--disclaimer {
+        border-bottom: none;
+        padding-top: 2.5rem;
+        padding-bottom: 0;
+    }
+
+    .statutes-page .disclaimer-box {
+        background-color: #121820;
+        border: 1px solid #252c35;
+        border-left: 2px solid #484f58;
+        border-radius: 4px;
+        padding: 1.35rem 1.5rem;
+        color: #9aa6b2;
+        font-size: 0.9rem;
+        line-height: 1.8;
+        max-width: 72ch;
+    }
+
+    /* Subtle closing rule */
+    .statutes-page .statutes-end-rule {
+        margin-top: 3rem;
+        width: 56px;
+        height: 1px;
+        background-color: #30363d;
     }
 
     /* ================================
        RESPONSIVE
     ================================= */
-    @media (max-width: 750px) {
-        .statutory { padding: 60px 7%; }
-        .header { display: block; }
-        .header-text { margin-top: 25px; text-align: left; }
-        .row { grid-template-columns: 1fr; gap: 18px; }
-        .row:hover { padding-left: 0; }
-        .row-value { font-size: 15px; }
-        .footer { margin-top: 35px; }
-    }
+    @media (max-width: 720px) {
+        .statutes-page {
+            padding: 3rem 1.25rem 3.5rem;
+        }
 
-    @media (max-width: 450px) {
-    h1 { letter-spacing: 0; }
-    .row { padding: 25px 0; }
-}
-</style>
+        .statutes-page .statutes-header {
+            padding-bottom: 1.75rem;
+        }
+
+        .statutes-page .statutes-row {
+            grid-template-columns: 1fr;
+            gap: 0.85rem;
+            padding: 1.65rem 0;
+        }
+
+        .statutes-page .statutes-row-label {
+            padding-top: 0;
+        }
+
+        .statutes-page .statutes-row-value {
+            font-size: 0.94rem;
+        }
+
+        .statutes-page .contact-grid {
+            grid-template-columns: 64px minmax(0, 1fr);
+        }
+
+        .statutes-page .gst-code {
+            font-size: 0.94rem;
+            letter-spacing: 0.08em;
+        }
+
+        .statutes-page .disclaimer-box {
+            padding: 1.15rem 1.2rem;
+            font-size: 0.875rem;
+        }
+    }
 {% endblock %}
 
 {% block content %}
-<section class="statutory">
-    <div class="container">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:wght@400;500;600&display=swap" rel="stylesheet">
+
+<section class="statutes-page">
+    <div class="statutes-sheet">
+
         <!-- HEADER -->
-        <div class="header">
-            <div>
-                <h1>
-                    Statutes<span>.</span>
-                </h1>
-            </div>
-        </div>
+        <header class="statutes-header">
+            <div class="statutes-kicker">Statutory Information</div>
+            <h1>Statutes<span>.</span></h1>
+        </header>
 
         <!-- INFORMATION -->
-        <div class="information">
+        <div class="statutes-list">
+
             <!-- ADDRESS -->
-            <div class="row">
-                <div class="row-label">
-                    <div class="icon">⌖</div>
-                    Address
+            <div class="statutes-row">
+                <div class="statutes-row-label">
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    <span>Address</span>
                 </div>
-                <div class="row-value">
-                    Registered Office:<br>
+                <div class="statutes-row-value">
+                    <span class="address-heading">Registered Office:</span>
                     39, Mermaid-1 CHS Ltd, Sector,11,<br>
                     CBD Belapur, Navi Mumbai,<br>
-                    Maharashtra, India <br>
-                    PIN 400614<br>
+                    Maharashtra, India<br>
+                    PIN 400614
                 </div>
             </div>
 
-            <!-- PHONE -->
-            <div class="row">
-                <div class="row-label">
-                    <div class="icon">☎</div>
-                    Contact info
+            <!-- CONTACT INFO -->
+            <div class="statutes-row">
+                <div class="statutes-row-label">
+                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                    <span>Contact info</span>
                 </div>
-                <div class="row-value">
-                    Phone: +91 98208 47451<br>
-                    Email: rplanprojectcontrol@gmail.com<br>
-                           rishichaddha@rplan-pc.com
+                <div class="statutes-row-value">
+                    <div class="contact-grid">
+                        <span class="contact-key">Phone:</span>
+                        <a href="tel:+919820847451" class="statutes-link">+91 98208 47451</a>
+
+                        <span class="contact-key">Email:</span>
+                        <div class="contact-links">
+                            <a href="mailto:rplanprojectcontrol@gmail.com" class="statutes-link">rplanprojectcontrol@gmail.com</a>
+                            <a href="mailto:rishichaddha@rplan-pc.com" class="statutes-link">rishichaddha@rplan-pc.com</a>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- GST -->
-            <div class="row">
-                <div class="row-label">
-                    <div class="icon">#</div>
-                    GSTIN
+            <!-- GSTIN -->
+            <div class="statutes-row">
+                <div class="statutes-row-label">
+                    <i class="fa-solid fa-hashtag" aria-hidden="true"></i>
+                    <span>GSTIN</span>
                 </div>
-                <div class="row-value">
-                    <span class="gst">
-                        27AAXPC0200H1Z2
-                    </span>
+                <div class="statutes-row-value">
+                    <div class="gst-box">
+                        <span class="gst-code" id="gstin-value">27AAXPC0200H1Z2</span>
+                        <button type="button" class="copy-btn" id="copy-gstin-btn" aria-label="Copy GSTIN">
+                            <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                            <span>Copy</span>
+                        </button>
+                    </div>
                 </div>
             </div>
-            
+
             <!-- WEBSITE -->
-            <div class="row">
-                <div class="row-label">
-                    <div class="icon">🌐︎</div>
-                    Website
+            <div class="statutes-row">
+                <div class="statutes-row-label">
+                    <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                    <span>Website</span>
                 </div>
-                <div class="row-value">
-                    <span class="row-label">
-                         www.rplan-pc.com
-                    </span>
-                </div>
-            </div>
-           <!-- disclaimer -->
-            <div class="row">
-                <div class="row-label">
-                    <div class="icon">⚠️</div>
-                    Disclaimer
-                </div>
-                <div class="row-value">
-                    <span class="row-label">
-                         This website showcases the complete historical experience of various projects and shutdowns performed by principals of rPlan and their project teams. Documentation presented in here is only to market the services which potential clients can avail based on our past and ongoing experience. It is further clarified that over a period of time these documents were either prepared by our teams or they have been copied from personal archives. They are only for exemplification and do not bear any reference to past or existing site assets whoch are confidential proprietary of respective operators. 
-                    </span>
+                <div class="statutes-row-value">
+                    <a href="https://www.rplan-pc.com" target="_blank" rel="noopener noreferrer" class="statutes-link">
+                        www.rplan-pc.com<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
                 </div>
             </div>
+
+            <!-- DISCLAIMER -->
+            <div class="statutes-row statutes-row--disclaimer">
+                <div class="statutes-row-label">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    <span>Disclaimer</span>
+                </div>
+                <div class="statutes-row-value">
+                    <div class="disclaimer-box">
+                        This website showcases the complete historical experience of various projects and shutdowns performed by principals of rPlan and their project teams. Documentation presented in here is only to market the services which potential clients can avail based on our past and ongoing experience. It is further clarified that over a period of time these documents were either prepared by our teams or they have been copied from personal archives. They are only for exemplification and do not bear any reference to past or existing site assets whoch are confidential proprietary of respective operators.
+                    </div>
+                </div>
+            </div>
+
         </div>
 
-        <!-- FOOTER -->
-        <div class="footer">
-            <div class="footer-accent"></div>
-        </div>
+        <div class="statutes-end-rule"></div>
+
     </div>
 </section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    (function () {
+        const copyBtn = document.getElementById('copy-gstin-btn');
+        const gstEl = document.getElementById('gstin-value');
+        if (!copyBtn || !gstEl) return;
+
+        copyBtn.addEventListener('click', function () {
+            const text = gstEl.textContent.trim();
+            const labelSpan = copyBtn.querySelector('span');
+            const iconEl = copyBtn.querySelector('i');
+
+            function showCopied() {
+                copyBtn.classList.add('copied');
+                if (labelSpan) labelSpan.textContent = 'Copied';
+                if (iconEl) iconEl.className = 'fa-solid fa-check';
+                setTimeout(function () {
+                    copyBtn.classList.remove('copied');
+                    if (labelSpan) labelSpan.textContent = 'Copy';
+                    if (iconEl) iconEl.className = 'fa-regular fa-copy';
+                }, 1800);
+            }
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(showCopied).catch(function () {});
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); showCopied(); } catch (e) {}
+                document.body.removeChild(ta);
+            }
+        });
+    })();
+</script>
 {% endblock %}
