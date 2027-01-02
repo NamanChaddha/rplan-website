@@ -1013,27 +1013,71 @@
             setTimeout(animateHeading, 3000);
 
             // --- Contact Message Handling Gateway Form Logic Pipeline Rule bindings ---
+            // --- Contact Message Handling Gateway Form Logic Pipeline Rule bindings ---
             const contactForm = document.getElementById('contact-form');
             if (contactForm) {
-                contactForm.addEventListener('submit', function (event) {
+                const submitBtn = contactForm.querySelector('button[type="submit"]');
+                let statusEl = document.getElementById('contact-status');
+                if (!statusEl) {
+                    statusEl = document.createElement('p');
+                    statusEl.id = 'contact-status';
+                    statusEl.className = 'sm:col-span-2 text-center text-sm mt-2 hidden';
+                    contactForm.appendChild(statusEl);
+                }
+
+                contactForm.addEventListener('submit', async function (event) {
                     event.preventDefault();
-                    const firstName = document.getElementById('first-name').value;
-                    const lastName = document.getElementById('last-name').value;
-                    const email = document.getElementById('email').value;
-                    const subject = document.getElementById('subject').value;
-                    const message = document.getElementById('message').value;
 
-                    const whatsappNumber = '919820847451';
-                    const whatsappBody = `New Contact Form Submission:\n\n*Subject:* ${subject}\n*Name:* ${firstName} ${lastName}\n*Email:* ${email}\n\n*Message:*\n${message}`;
-                    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappBody)}`;
-                    
-                    const emailAddress = 'rishichaddha@rplan-pc.com';
-                    const emailBody = `You have a new message from your website contact form:\n\nName: ${firstName} ${lastName}\nEmail: ${email}\n\nMessage:\n${message}`;
-                    const mailtoUrl = `mailto:${emailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+                    const firstName = document.getElementById('first-name').value.trim();
+                    const lastName = document.getElementById('last-name').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    const subject = document.getElementById('subject').value.trim();
+                    const message = document.getElementById('message').value.trim();
 
-                    window.open(whatsappUrl, '_blank');
-                    window.location.href = mailtoUrl;
-                    contactForm.reset();
+                    const originalText = submitBtn ? submitBtn.textContent.trim() : 'Send Message';
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = 'Sending...';
+                        submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
+                    }
+                    statusEl.className = 'sm:col-span-2 text-center text-sm mt-2 text-gray-400';
+                    statusEl.textContent = 'Sending your message...';
+
+                    try {
+                        const response = await fetch('https://formsubmit.co/ajax/rishichaddha@rplan-pc.com', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                name: `${firstName} ${lastName}`,
+                                email: email,
+                                _subject: `[rPLAN Contact] ${subject}`,
+                                message: message,
+                                _template: 'table'
+                            })
+                        });
+
+                        const result = await response.json().catch(() => ({}));
+                        const ok = response.ok && (result.success === true || result.success === 'true');
+                        if (!ok) {
+                            throw new Error(result.message || 'Could not send message. Please try again.');
+                        }
+
+                        statusEl.className = 'sm:col-span-2 text-center text-sm mt-2 text-teal-400 font-medium';
+                        statusEl.textContent = 'Message sent successfully!';
+                        contactForm.reset();
+                    } catch (err) {
+                        statusEl.className = 'sm:col-span-2 text-center text-sm mt-2 text-red-400';
+                        statusEl.textContent = err.message || 'Something went wrong. Please try again.';
+                    } finally {
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.textContent = originalText;
+                            submitBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+                        }
+                    }
                 });
             }
                     // ---------- Glossary Popup ----------
