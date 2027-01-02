@@ -2,33 +2,102 @@
 
 {% block title %}Our Mission | rPlan{% endblock %}
 
-{% block content %}
-<!-- Wrapper section with your custom ambient background gradients -->
-<section class="relative min-h-[85vh] flex items-center justify-center py-20 px-4"
-         style="background-image: radial-gradient(at 0% 0%, hsla(167, 83%, 25%, 0.671) 0px, transparent 50%), radial-gradient(at 100% 100%, hsla(152, 91%, 35%, 0.15) 0px, transparent 50%);">
-    
-    <!-- Mission Container -->
-    <div class="relative max-w-4xl w-full bg-gradient-to-br from-[#04564b] to-[#243969] rounded-3xl p-10 md:p-16 shadow-2xl border border-[#04664f]/30 overflow-hidden z-10 transition-transform duration-500 hover:-translate-y-1">
-        
-        <!-- Decorative Background Quote Icon -->
-        <div class="absolute -top-10 left-5 text-[200px] md:text-[300px] font-serif text-sky-400/5 font-black leading-none select-none pointer-events-none -z-10">"</div>
-        
-        <!-- Glowing Accent Line on the Left -->
-        <div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-sky-400 to-blue-500"></div>
+{% block extra_css %}
+    .mission-page,
+    .mission-page *,
+    .mission-page *::before,
+    .mission-page *::after {
+        box-sizing: border-box;
+    }
 
-        <!-- Content -->
-        <span class="text-sm uppercase tracking-[4px] text-sky-400 font-bold mb-3 block">Our Purpose</span>
-        
-        <h1 class="text-5xl md:text-6xl font-black tracking-tight text-white mb-8">Mission</h1>
-        
-        <!-- Glowing Divider -->
-        <div class="h-1 w-20 bg-sky-400 mb-10 rounded-sm shadow-[0_0_10px_rgba(56,189,248,0.5)]"></div>
-        
-        <p class="text-xl md:text-2xl leading-relaxed text-slate-300 font-light m-0">
-            To engage with the best 
-            <span class="text-white font-normal bg-gradient-to-r from-sky-400/20 to-transparent px-1 border-b border-sky-400">Project Controls and Project Planning teams</span> 
-            around the Globe and support them with building experienced Planning & Reporting teams such as to run the EPCM category of projects most efficiently in conformance to 
-            <span class="text-white font-normal bg-gradient-to-r from-sky-400/20 to-transparent px-1 border-b border-sky-400">World Class Best Practices!</span>
+    .mission-page {
+        background-color: #0d1117;
+        color: #c9d1d9;
+        font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        min-height: calc(100vh - 64px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4rem 1.5rem;
+        text-align: center;
+    }
+
+    .mission-page .mission-manifesto {
+        width: 100%;
+        max-width: 720px;
+        margin: 0 auto;
+    }
+
+    .mission-page .mission-kicker {
+        font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+        font-size: 0.72rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: #5fb8aa;
+        margin-bottom: 1.1rem;
+    }
+
+    .mission-page .mission-manifesto h1 {
+        font-family: 'Source Serif 4', Georgia, serif;
+        font-size: clamp(2.2rem, 4vw, 3.1rem);
+        line-height: 1.1;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        color: #f0f6fc;
+        margin: 0;
+    }
+
+    .mission-page .mission-dash {
+        width: 40px;
+        height: 1.5px;
+        background-color: #2ea99b;
+        margin: 2rem auto 2.35rem;
+    }
+
+    .mission-page .mission-statement {
+        font-family: 'Source Serif 4', Georgia, serif;
+        font-size: clamp(1.42rem, 2.55vw, 2rem);
+        line-height: 1.6;
+        font-weight: 400;
+        color: #c9d3df;
+        margin: 0;
+    }
+
+    .mission-page .mission-emphasis {
+        color: #f0f6fc;
+        font-style: italic;
+        font-weight: 500;
+    }
+
+    @media (max-width: 640px) {
+        .mission-page {
+            padding: 3.5rem 1.25rem;
+        }
+
+        .mission-page .mission-dash {
+            margin: 1.5rem auto 1.85rem;
+        }
+
+        .mission-page .mission-statement {
+            font-size: 1.28rem;
+            line-height: 1.62;
+        }
+    }
+{% endblock %}
+
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+<section class="mission-page">
+    <div class="mission-manifesto">
+        <h1>Mission</h1>
+        <p class="mission-statement">
+            To engage with the best
+            <span class="mission-emphasis">Project Controls and Project Planning teams</span>
+            around the Globe and support them with building experienced Planning &amp; Reporting teams such as to run the EPCM category of projects most efficiently in conformance to
+            <span class="mission-emphasis">World Class Best Practices!</span>
         </p>
     </div>
 </section>
